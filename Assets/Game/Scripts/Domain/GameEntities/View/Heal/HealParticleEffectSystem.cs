@@ -26,7 +26,7 @@ namespace Game.Systems
             if (particleService == null)
                 return;
 
-            Dependency.Complete();
+            //Dependency.Complete();
             _eventsLookup.Update(this);
 
             foreach (var (

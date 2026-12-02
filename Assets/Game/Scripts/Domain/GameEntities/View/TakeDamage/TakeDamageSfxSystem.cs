@@ -25,7 +25,7 @@ namespace Game.Systems
             if (audioSystem == null || !audioSystem.isActiveAndEnabled)
                 return;
 
-            state.Dependency.Complete();
+            //state.Dependency.Complete();
             
             _eventsLookup.Update(ref state);
             
