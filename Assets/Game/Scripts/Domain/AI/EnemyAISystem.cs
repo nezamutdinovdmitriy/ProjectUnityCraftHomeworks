@@ -2,8 +2,8 @@ using System;
 using Game.Components;
 using Game.ECS.SystemGroups;
 using SampleGame;
-using Unity.Burst;
 using Unity.Entities;
+using Unity.Mathematics;
 using Random = Unity.Mathematics.Random;
 
 namespace Game.UseCases.Systems
@@ -11,14 +11,14 @@ namespace Game.UseCases.Systems
     [UpdateInGroup(typeof(GenerateRequestsSystemGroup))]
     public partial class EnemyAISystem : SystemBase
     {
-        private uint _nextSeedIndex;
+        private uint _baseSeed;
         
         protected override void OnCreate()
         {
             RequireForUpdate<UnitCatalogReference>();
             RequireForUpdate<EnemyAIState>();
 
-            _nextSeedIndex = (uint) (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() % uint.MaxValue);
+            _baseSeed = (uint) DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         }
         
         protected override void OnUpdate()
@@ -33,23 +33,26 @@ namespace Game.UseCases.Systems
             foreach (var (
                          requests,
                          energy,
-                         buyer) 
+                         buyer,
+                         entity) 
                      in SystemAPI.Query<
                              DynamicBuffer<UnitPurchaseRequest>,
                              RefRO<Energy>,
                              RefRW<EnemyAIState>>()
-                         .WithAll<Player>())
+                         .WithAll<Player>()
+                         .WithEntityAccess())
             {
                 if(requests.IsEmpty == false)
                     continue;
 
                 if (buyer.ValueRO.Generator.state == 0)
                 {
-                    buyer.ValueRW.Generator = Random.CreateFromIndex(_nextSeedIndex);
-                    _nextSeedIndex++;
+                    uint seed = math.hash(new uint3(
+                        _baseSeed,
+                        (uint) entity.Index,
+                        (uint) entity.Version));
 
-                    if (_nextSeedIndex == uint.MaxValue)
-                        _nextSeedIndex = 0;
+                    buyer.ValueRW.Generator = new Random(seed);
                 }
                 
                 
