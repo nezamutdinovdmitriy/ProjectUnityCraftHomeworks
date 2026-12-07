@@ -1,8 +1,6 @@
 using Game.Components;
 using Modules.AudioEvents;
 using Unity.Entities;
-using Unity.Transforms;
-using UnityEngine;
 
 namespace Game.Systems
 {
