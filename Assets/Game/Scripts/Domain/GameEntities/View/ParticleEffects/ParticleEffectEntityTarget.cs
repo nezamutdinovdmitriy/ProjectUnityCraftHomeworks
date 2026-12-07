@@ -6,13 +6,13 @@ using UnityEngine;
 
 namespace Game.View.Vfx
 {
-    public class ParticleEffectTarget : IParticleEffectTarget
+    public class ParticleEffectEntityTarget : IParticleEffectTarget
     {
         private readonly World _world;
         private readonly Entity _model;
         private readonly float3 _localOffset;
 
-        public ParticleEffectTarget(World world, Entity model, float3 localOffset)
+        public ParticleEffectEntityTarget(World world, Entity model, float3 localOffset)
         {
             _world = world;
             _model = model;

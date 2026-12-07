@@ -31,5 +31,16 @@ namespace Game.UseCases
             commands.SetComponent(unit, transform);
             commands.SetComponent(unit, new Team { Value = team });
         }
+        
+        public static bool HasValidSpawnPoints(
+            EntityManager entityManager,
+            DynamicBuffer<UnitSpawnPoint> points)
+        {
+            for (int i = 0; i < points.Length; i++)
+                if (!entityManager.HasComponent<LocalToWorld>(points[i].Value))
+                    return false;
+
+            return true;
+        }
     }
 }

@@ -611,6 +611,10 @@ GameObject:
   - component: {fileID: 1662134156}
   - component: {fileID: 1662134155}
   - component: {fileID: 1662134158}
+  - component: {fileID: 1662134159}
+  - component: {fileID: 1662134160}
+  - component: {fileID: 1662134162}
+  - component: {fileID: 1662134161}
   m_Layer: 0
   m_Name: <GameContext>
   m_TagString: Untagged
@@ -643,8 +647,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53062ef6a75c48beb148eb558d3ca38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Scripts.Domain.GameContext.GameContextAuthoring
-  _teamCatalog: {fileID: 11400000, guid: 1d84769b4e2226e438437a7c2a370623, type: 2}
-  _unitCardsCatalog: {fileID: 11400000, guid: e7061a0801beab04db9870077ec9a250, type: 2}
 --- !u!4 &1662134157
 Transform:
   m_ObjectHideFlags: 0
@@ -672,6 +674,56 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15567d9cf4e44ffc8400978c1c255d26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.AbilitySoundRequestAuthoring
+--- !u!114 &1662134159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662134154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d2219d892ee4ebc91a87c4eafb006c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.UnitCatalogAuthoring
+  _unitCardsCatalog: {fileID: 11400000, guid: e7061a0801beab04db9870077ec9a250, type: 2}
+--- !u!114 &1662134160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662134154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d094b386312f4b2ba589d35bdce6a879, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.TeamCatalogAuthoring
+  _teamCatalog: {fileID: 11400000, guid: 1d84769b4e2226e438437a7c2a370623, type: 2}
+--- !u!114 &1662134161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662134154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd60c3cc154b4753903fe814a9d5bdb6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.GameStateAuthoring
+--- !u!114 &1662134162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662134154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be9d14ac528e4a89888e45ba01133d9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.GameDeltaTimeAuthoring
 --- !u!1 &1953945048
 GameObject:
   m_ObjectHideFlags: 0

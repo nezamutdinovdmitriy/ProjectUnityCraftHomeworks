@@ -42,15 +42,15 @@ namespace Game.Systems
                        out DynamicBuffer<HealEvent> events))
                     continue;
 
-                ParticleEffectTarget target = null;
+                ParticleEffectEntityTarget entityTarget = null;
 
                 foreach (HealEvent healEvent in events)
                 {
                     if (healEvent.Value <= 0f)
                         continue;
 
-                    target ??= new ParticleEffectTarget(World, view, anchor.ValueRO.Value);
-                    particleService.PlayFollowing(ParticleEffectId.Heal, target);
+                    entityTarget ??= new ParticleEffectEntityTarget(World, view, anchor.ValueRO.Value);
+                    particleService.PlayFollowing(ParticleEffectId.Heal, entityTarget);
                 }
             }
         }

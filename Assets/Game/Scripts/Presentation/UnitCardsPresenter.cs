@@ -18,6 +18,7 @@ namespace Game.View.Presenters
         private World _world;
         private EntityQuery _playerQuery;
         private EntityQuery _gameContextQuery;
+        private EntityQuery _unitCatalogQuery;
         private bool _queriesCreated;
 
         private void Awake()
@@ -27,6 +28,21 @@ namespace Game.View.Presenters
                 Debug.LogError("Assign a unit card prefab and container.", this);
                 enabled = false;
             }
+        }
+
+        private void Start()
+        {
+            _world = World.DefaultGameObjectInjectionWorld;
+
+            if (_world is not {IsCreated: true})
+            {
+                Debug.LogError("The default ECS world is unavailable.", this);
+                enabled = false;
+                return;
+            }
+
+            InitializeQueries(_world.EntityManager);
+            TryCreateCards();
         }
 
         private void OnDisable() => DisablePurchases();
@@ -43,50 +59,56 @@ namespace Game.View.Presenters
 
             if (manager.IsQueryValid(_gameContextQuery))
                 _gameContextQuery.Dispose();
+
+            if (manager.IsQueryValid(_unitCatalogQuery))
+                _unitCatalogQuery.Dispose();
         }
 
         private void LateUpdate()
         {
+            if (!_queriesCreated || _world is not {IsCreated: true})
+            {
+                DisablePurchases();
+                return;
+            }
+
+            if (_unitCardPresenters.Length == 0 && !TryCreateCards())
+                return;
+
             if (!TryReadState(out int energy, out bool purchasesAllowed))
             {
                 DisablePurchases();
                 return;
             }
 
-            for (int i = 0; i < _unitCardPresenters.Length; i++)
+            for (int itemIndex = 0;
+                 itemIndex < _unitCardPresenters.Length;
+                 itemIndex++)
             {
-                UnitCardPresenter unitCardPresenter = _unitCardPresenters[i];
+                UnitCardPresenter unitCardPresenter = _unitCardPresenters[itemIndex];
                 unitCardPresenter.Refresh(energy, purchasesAllowed);
 
                 if (unitCardPresenter.TryConsumePurchaseClick())
-                    EnqueuePurchase(i);
+                    EnqueuePurchase(itemIndex);
             }
         }
 
-        private bool TryInitializeQueries()
+        private void InitializeQueries(EntityManager entityManager)
         {
-            if (_queriesCreated && _world is {IsCreated: true})
-                return true;
-
-            _world = World.DefaultGameObjectInjectionWorld;
-
-            if (_world is not {IsCreated: true})
-                return false;
-
-            EntityManager manager = _world.EntityManager;
-
             _playerQuery = new EntityQueryBuilder(Allocator.Temp)
                 .WithAll<Player, LocalPlayer, Energy>()
                 .WithAllRW<UnitPurchaseRequest>()
-                .Build(manager);
+                .Build(entityManager);
 
             _gameContextQuery = new EntityQueryBuilder(Allocator.Temp)
-                .WithAll<GameState, UnitCatalogReference>()
-                .Build(manager);
+                .WithAll<GameState>()
+                .Build(entityManager);
+
+            _unitCatalogQuery = new EntityQueryBuilder(Allocator.Temp)
+                .WithAll<UnitCatalogReference, UnitPrefab>()
+                .Build(entityManager);
 
             _queriesCreated = true;
-
-            return true;
         }
 
         private bool TryReadState(out int energy, out bool purchasesAllowed)
@@ -94,27 +116,11 @@ namespace Game.View.Presenters
             energy = 0;
             purchasesAllowed = false;
 
-            if (!TryInitializeQueries())
+            if (!_playerQuery.TryGetSingleton(out Energy playerEnergy) ||
+                !_gameContextQuery.TryGetSingleton(out GameState state) ||
+                !_unitCatalogQuery.HasSingleton<UnitCatalogReference>())
                 return false;
 
-            _playerQuery.CompleteDependency();
-            _gameContextQuery.CompleteDependency();
-
-            if (!_playerQuery.TryGetSingleton(out Energy playerEnergy)
-                || !_gameContextQuery.TryGetSingleton(out GameState state))
-                return false;
-
-            if (_unitCardPresenters.Length == 0)
-            {
-                UnitCardsCatalog catalog = _gameContextQuery
-                    .GetSingleton<UnitCatalogReference>().Catalog.Value;
-
-                if (catalog == null || catalog.Cards.Count == 0)
-                    return false;
-
-                CreateCards(catalog);
-            }
-            
             energy = playerEnergy.Value;
             purchasesAllowed = state.Value == GameStateType.Playing;
 
@@ -133,7 +139,21 @@ namespace Game.View.Presenters
                 itemIndex++;
             }
         }
-        
+
+        private bool TryCreateCards()
+        {
+            if (!_unitCatalogQuery.TryGetSingleton(out UnitCatalogReference catalogReference))
+                return false;
+
+            UnitCardsCatalog catalog = catalogReference.Catalog.Value;
+
+            if (catalog == null || catalog.Cards.Count == 0)
+                return false;
+
+            CreateCards(catalog);
+            return true;
+        }
+
         private void EnqueuePurchase(int itemIndex)
         {
             DynamicBuffer<UnitPurchaseRequest> requests = _playerQuery

@@ -42,15 +42,15 @@ namespace Game.View.Systems
                         out DynamicBuffer<TakeDamageEvent> events))
                     continue;
 
-                ParticleEffectTarget target = null;
+                ParticleEffectEntityTarget entityTarget = null;
 
                 foreach (TakeDamageEvent takeDamageEvent in events)
                 {
                     if(takeDamageEvent.Damage <= 0f)
                         continue;
 
-                    target ??= new ParticleEffectTarget(World, view, anchor.ValueRO.Value);
-                    particleService.PlayFollowing(ParticleEffectId.TakeDamage, target);
+                    entityTarget ??= new ParticleEffectEntityTarget(World, view, anchor.ValueRO.Value);
+                    particleService.PlayFollowing(ParticleEffectId.TakeDamage, entityTarget);
                 }
             }
         }
