@@ -53,7 +53,7 @@ namespace Game.Systems
                 HealthLookup = SystemAPI.GetComponentLookup<Health>(true),
                 WorldTransformsLookup = SystemAPI.GetComponentLookup<LocalToWorld>(true),
                 PrefabTransformsLookup = SystemAPI.GetComponentLookup<LocalTransform>(true),
-                SpawnPointsLookup = SystemAPI.GetComponentLookup<ProjectileSpawnPoint>(true),
+                SpawnPointsLookup = SystemAPI.GetComponentLookup<FirePoint>(true),
                 DamageLookup = SystemAPI.GetComponentLookup<Damage>(true)
             };
 
@@ -80,7 +80,7 @@ namespace Game.Systems
             [ReadOnly] public ComponentLookup<Health> HealthLookup;
             [ReadOnly] public ComponentLookup<LocalToWorld> WorldTransformsLookup;
             [ReadOnly] public ComponentLookup<LocalTransform> PrefabTransformsLookup;
-            [ReadOnly] public ComponentLookup<ProjectileSpawnPoint> SpawnPointsLookup;
+            [ReadOnly] public ComponentLookup<FirePoint> SpawnPointsLookup;
             [ReadOnly] public ComponentLookup<Damage> DamageLookup;
 
             public EntityCommandBuffer.ParallelWriter Commands;
@@ -279,7 +279,7 @@ namespace Game.Systems
             {
                 return SpawnPointsLookup.TryGetRefRO(
                            actor,
-                           out RefRO<ProjectileSpawnPoint> spawnPoint)
+                           out RefRO<FirePoint> spawnPoint)
                        && WorldTransformsLookup.HasComponent(
                            spawnPoint.ValueRO.Value)
                        && PrefabTransformsLookup.HasComponent(prefab);
@@ -296,7 +296,7 @@ namespace Game.Systems
 
                 if (SpawnPointsLookup.TryGetRefRO(
                         actor,
-                        out RefRO<ProjectileSpawnPoint> spawnPoint) == false
+                        out RefRO<FirePoint> spawnPoint) == false
                     || WorldTransformsLookup.TryGetRefRO(
                         spawnPoint.ValueRO.Value,
                         out RefRO<LocalToWorld> muzzle) == false

@@ -13,7 +13,7 @@ namespace Game.Components.Authoring
             {
                 Entity entity = GetEntity(TransformUsageFlags.None);
                 
-                AddComponent(entity, new ProjectileSpawnPoint
+                AddComponent(entity, new FirePoint
                 {
                     Value = GetEntity(authoring._attackPoint, TransformUsageFlags.Dynamic)
                 });
