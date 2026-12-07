@@ -26,6 +26,7 @@ namespace Game.Systems
                 return;
 
             //state.Dependency.Complete();
+            state.EntityManager.CompleteDependencyBeforeRO<DeathEvent>();
             
             _eventsLookup.Update(ref state);
 

@@ -29,7 +29,7 @@ namespace Game.Systems
             if (audioSystem == null || !audioSystem.isActiveAndEnabled)
                 return;
 
-            //state.Dependency.Complete();
+            state.Dependency.Complete();
 
             _startedLookup.Update(ref state);
             _executedLookup.Update(ref state);
