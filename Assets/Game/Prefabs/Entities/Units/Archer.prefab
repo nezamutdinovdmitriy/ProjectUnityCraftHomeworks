@@ -121,8 +121,8 @@ GameObject:
   - component: {fileID: 4213732499045623460}
   - component: {fileID: 4646494033681779696}
   - component: {fileID: 8931491110432565458}
-  - component: {fileID: 2204709566491868342}
   - component: {fileID: 7363322506047416803}
+  - component: {fileID: 9038046403356626830}
   m_Layer: 0
   m_Name: Archer
   m_TagString: Untagged
@@ -398,21 +398,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Components.TargetHitPointAuthoring
   _hitPoint: {fileID: 8731664865764794337}
---- !u!114 &2204709566491868342
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8692576747330127513}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d02cc349a76b4d849d29bcf7b14e92e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.AbilityLoadoutAuthoring
-  _abilities:
-  - {fileID: 9213029211332376037, guid: 611ccbe73b201b845bbb42dfbdeb7806, type: 3}
-  _selectedAbilityIndex: 0
 --- !u!114 &7363322506047416803
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -425,6 +410,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f593bf3a96c4f9e97bc188ee16870c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.HealRecipientAuthoring
+--- !u!114 &9038046403356626830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692576747330127513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4c0e4059b244c608bfc2be992249356, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.ArcherShotAuthoring
+  _shotRange: 20
+  _shotWindup: 0.62
+  _shotCooldown: 1
+  _ammoCost: 1
+  _projectilePrefab: {fileID: 4672097092362585949, guid: 57fc226be7422dc4f9b9556dcf8193ea,
+    type: 3}
+  _startedSound:
+    _bank: {fileID: 0}
+    _event: 
+    _key: 
+  _shotSound:
+    _bank: {fileID: 11400000, guid: c3b66f4ed8fdbde449ba4e0ba1434b56, type: 2}
+    _event: Bow
+    _key: .Bow
 --- !u!1001 &2374355558966095868
 PrefabInstance:
   m_ObjectHideFlags: 0

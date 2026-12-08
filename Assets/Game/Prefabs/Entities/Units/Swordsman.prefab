@@ -89,7 +89,7 @@ GameObject:
   - component: {fileID: 8286793109361805674}
   - component: {fileID: 711833746254885897}
   - component: {fileID: 2708565593628184066}
-  - component: {fileID: 1316733446504232089}
+  - component: {fileID: 6800357482426844266}
   m_Layer: 0
   m_Name: Swordsman
   m_TagString: Untagged
@@ -350,7 +350,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f593bf3a96c4f9e97bc188ee16870c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.HealRecipientAuthoring
---- !u!114 &1316733446504232089
+--- !u!114 &6800357482426844266
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -359,12 +359,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 8692576747330127513}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d02cc349a76b4d849d29bcf7b14e92e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 1de7fb34061a41e29dac3ed0f98cc1f4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.AbilityLoadoutAuthoring
-  _abilities:
-  - {fileID: 7951105875476475254, guid: ef53f20d908a0c24b85ff2186aa3ed49, type: 3}
-  _selectedAbilityIndex: 0
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.SwordmanAttackAuthoring
+  _attackRange: 2.5
+  _attackWindup: 0.43
+  _attackCooldown: 2
+  _attackDamage: 5
+  _startedSound:
+    _bank: {fileID: 0}
+    _event: 
+    _key: 
+  _hitSound:
+    _bank: {fileID: 11400000, guid: c3b66f4ed8fdbde449ba4e0ba1434b56, type: 2}
+    _event: Sword
+    _key: .Sword
 --- !u!1001 &2374355558966095868
 PrefabInstance:
   m_ObjectHideFlags: 0

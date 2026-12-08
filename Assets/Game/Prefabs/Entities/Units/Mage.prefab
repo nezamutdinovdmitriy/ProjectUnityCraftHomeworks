@@ -60,7 +60,7 @@ GameObject:
   - component: {fileID: 7375257763320646288}
   - component: {fileID: 4146136164159014223}
   - component: {fileID: 4777202610745065308}
-  - component: {fileID: 5774199953947361333}
+  - component: {fileID: 6461936498527382133}
   m_Layer: 0
   m_Name: Mage
   m_TagString: Untagged
@@ -346,7 +346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f593bf3a96c4f9e97bc188ee16870c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.HealRecipientAuthoring
---- !u!114 &5774199953947361333
+--- !u!114 &6461936498527382133
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -355,12 +355,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 8692576747330127513}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d02cc349a76b4d849d29bcf7b14e92e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 9dfe3cf3215c4abdbe6476cc3d1f3d04, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.AbilityLoadoutAuthoring
-  _abilities:
-  - {fileID: 1104570382883851294, guid: efcb9569d50f27b43b5e475a87b017f9, type: 3}
-  _selectedAbilityIndex: 0
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Components.Authoring.MageHealAuthoring
+  _healRange: 15
+  _healWindup: 0.5
+  _healCooldown: 5
+  _healAmount: 3
+  _manaCost: 5
+  _startedSound:
+    _bank: {fileID: 0}
+    _event: 
+    _key: 
+  _healSound:
+    _bank: {fileID: 11400000, guid: c3b66f4ed8fdbde449ba4e0ba1434b56, type: 2}
+    _event: Heal
+    _key: .Heal
 --- !u!1 &9104057294951651797
 GameObject:
   m_ObjectHideFlags: 0
