@@ -73,30 +73,21 @@ namespace Game.Systems
                 if (health.IsDead())
                 {
                     attack.PendingTarget = Entity.Null;
-                    windup.Time = 0f;
-                    windupEnabled.ValueRW = false;
+                    AbilityUseCase.ResetWindup(ref windup, windupEnabled);
                     return;
                 }
 
                 if (attack.PendingTarget == Entity.Null)
                 {
                     Entity target = detectedTarget.Value;
-                    float range = stoppingDistance.Value;
 
                     if (cooldownEnabled.ValueRO ||
-                        target == Entity.Null ||
-                        !Healths.TryGetComponent(target, out Health targetHealth) ||
-                        targetHealth.IsDead() ||
-                        !Transforms.TryGetComponent(target, out LocalToWorld targetTransform) ||
-                        math.distancesq(transform.Position, targetTransform.Position) > range * range)
+                        !CanStartAttack(target, transform.Position, stoppingDistance.Value))
                         return;
 
                     attack.PendingTarget = target;
-                    windup.Time = math.max(0f, attack.WindupDuration);
-                    windupEnabled.ValueRW = windup.Time > 0f;
-
-                    startedEvent.Definition = swordman;
-                    startedEventEnabled.ValueRW = true;
+                    AbilityUseCase.StartWindup(ref windup, windupEnabled, attack.WindupDuration);
+                    AbilityUseCase.NotifyStarted(swordman, ref startedEvent, startedEventEnabled);
                 }
 
                 if (windupEnabled.ValueRO)
@@ -106,26 +97,38 @@ namespace Game.Systems
                 attack.PendingTarget = Entity.Null;
                 windup.Time = 0f;
 
-                if (!Healths.TryGetComponent(attackTarget, out Health attackTargetHealth) ||
-                    attackTargetHealth.IsDead() ||
-                    !DamageRequests.HasBuffer(attackTarget))
+                if (!TryQueueDamage(chunkIndex, swordman, attackTarget, attack.BaseDamage))
                     return;
 
-                float actorDamage = Damages.TryGetComponent(swordman, out Damage damage)
-                    ? damage.Value
-                    : 0f;
+                AbilityUseCase.StartCooldown(ref cooldown, cooldownEnabled, attack.CooldownDuration);
+                AbilityUseCase.NotifyExecuted(
+                    attackTarget, swordman, ref executedEvent, executedEventEnabled);
+            }
+            
+            private bool CanStartAttack(Entity target, float3 swordmanPosition, float range)
+            {
+                float rangeSq = range * range;
+                
+                return target != Entity.Null &&
+                       Healths.TryGetComponent(target, out Health targetHealth) &&
+                       !targetHealth.IsDead() &&
+                       Transforms.TryGetComponent(target, out LocalToWorld targetTransform) &&
+                       math.distancesq(swordmanPosition, targetTransform.Position) <= rangeSq;
+            }
 
-                Commands.AppendToBuffer(chunkIndex, attackTarget, new TakeDamageRequest
+            private bool TryQueueDamage(int chunkIndex, Entity swordman, Entity target, float baseDamage)
+            {
+                if (!Healths.TryGetComponent(target, out Health targetHealth) ||
+                    targetHealth.IsDead() ||
+                    !DamageRequests.HasBuffer(target))
+                    return false;
+
+                Commands.AppendToBuffer(chunkIndex, target, new TakeDamageRequest
                 {
-                    Damage = DamageUseCase.Calculate(attack.BaseDamage, actorDamage)
+                    Damage = DamageUseCase.Calculate(baseDamage, swordman, ref Damages)
                 });
 
-                cooldown.Time = math.max(0f, attack.CooldownDuration);
-                cooldownEnabled.ValueRW = cooldown.Time > 0f;
-
-                executedEvent.Definition = swordman;
-                executedEvent.Target = attackTarget;
-                executedEventEnabled.ValueRW = true;
+                return true;
             }
         }
     }

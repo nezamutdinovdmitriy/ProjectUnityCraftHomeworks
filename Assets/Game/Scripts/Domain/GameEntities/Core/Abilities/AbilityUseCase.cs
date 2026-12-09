@@ -107,5 +107,22 @@ namespace Game.UseCases
             
             eventEnabled.ValueRW = true;
         }
+        
+        public static void StartWindup(
+            ref AbilityWindup windup,
+            EnabledRefRW<AbilityWindup> windupEnabled,
+            float duration)
+        {
+            windup.Time = math.max(0f, duration);
+            windupEnabled.ValueRW = windup.Time > 0f;
+        }
+
+        public static void ResetWindup(
+            ref AbilityWindup windup,
+            EnabledRefRW<AbilityWindup> windupEnabled)
+        {
+            windup.Time = 0f;
+            windupEnabled.ValueRW = false;
+        }
     }
 }

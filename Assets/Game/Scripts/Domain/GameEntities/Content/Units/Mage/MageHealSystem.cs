@@ -73,31 +73,23 @@ namespace Game.Systems
                 if (health.IsDead())
                 {
                     heal.PendingTarget = Entity.Null;
-                    windup.Time = 0f;
-                    windupEnabled.ValueRW = false;
+                    AbilityUseCase.ResetWindup(ref windup, windupEnabled);
                     return;
                 }
 
                 if (heal.PendingTarget == Entity.Null)
                 {
                     Entity target = detectedTarget.Value;
-                    float range = stoppingDistance.Value;
 
                     if (cooldownEnabled.ValueRO ||
                         mana.Value < heal.ManaCost ||
                         heal.HealAmount <= 0f ||
-                        target == Entity.Null ||
-                        !HealUseCase.CanHeal(target, ref Healths, ref MaxHealths, ref HealRequests) ||
-                        !WorldTransforms.TryGetComponent(target, out LocalToWorld targetTransform) ||
-                        math.distancesq(transform.Position, targetTransform.Position) > range * range)
+                        !CanStartHeal(target, transform.Position, stoppingDistance.Value))
                         return;
 
                     heal.PendingTarget = target;
-                    windup.Time = math.max(0f, heal.WindupDuration);
-                    windupEnabled.ValueRW = windup.Time > 0f;
-
-                    startedEvent.Definition = mage;
-                    startedEventEnabled.ValueRW = true;
+                    AbilityUseCase.StartWindup(ref windup, windupEnabled, heal.WindupDuration);
+                    AbilityUseCase.NotifyStarted(mage, ref startedEvent, startedEventEnabled);
                 }
 
                 if (windupEnabled.ValueRO)
@@ -107,26 +99,41 @@ namespace Game.Systems
                 heal.PendingTarget = Entity.Null;
                 windup.Time = 0f;
 
-                if (mana.Value < heal.ManaCost || !HealUseCase.CanHeal(
-                        healTarget,
-                        ref Healths,
-                        ref MaxHealths,
-                        ref HealRequests))
+                if (mana.Value < heal.ManaCost ||
+                    !TryQueueHeal(chunkIndex, healTarget, heal.HealAmount))
                     return;
-
-                Commands.AppendToBuffer(chunkIndex, healTarget, new HealRequest
-                {
-                    Value = heal.HealAmount
-                });
 
                 mana.Value -= heal.ManaCost;
 
-                cooldown.Time = math.max(0f, heal.CooldownDuration);
-                cooldownEnabled.ValueRW = cooldown.Time > 0f;
+                AbilityUseCase.StartCooldown(ref cooldown, cooldownEnabled, heal.CooldownDuration);
+                AbilityUseCase.NotifyExecuted(
+                    healTarget,
+                    mage,
+                    ref executedEvent,
+                    executedEventEnabled);
+            }
+            
+            private bool CanStartHeal(Entity target, float3 magePosition, float range)
+            {
+                float rangeSq = range * range;
+                
+                return target != Entity.Null &&
+                       HealUseCase.CanHeal(target, ref Healths, ref MaxHealths, ref HealRequests) &&
+                       WorldTransforms.TryGetComponent(target, out LocalToWorld targetTransform) &&
+                       math.distancesq(magePosition, targetTransform.Position) <= rangeSq;
+            }
 
-                executedEvent.Definition = mage;
-                executedEvent.Target = healTarget;
-                executedEventEnabled.ValueRW = true;
+            private bool TryQueueHeal(int chunkIndex, Entity target, float amount)
+            {
+                if (!HealUseCase.CanHeal(target, ref Healths, ref MaxHealths, ref HealRequests))
+                    return false;
+
+                Commands.AppendToBuffer(chunkIndex, target, new HealRequest
+                {
+                    Value = amount
+                });
+
+                return true;
             }
         }
     }

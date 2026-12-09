@@ -74,33 +74,27 @@ namespace Game.Scripts.Domain.GameEntities.Content.Units.Archer
                 if (health.IsDead())
                 {
                     shot.PendingTarget = Entity.Null;
-                    windup.Time = 0f;
-                    windupEnabled.ValueRW = false;
+                    AbilityUseCase.ResetWindup(ref windup, windupEnabled);
                     return;
                 }
 
                 if (shot.PendingTarget == Entity.Null)
                 {
                     Entity target = detectedTarget.Value;
-                    float range = stoppingDistance.Value;
 
                     if (cooldownEnabled.ValueRO ||
                         ammo.Value < shot.AmmoCost ||
-                        target == Entity.Null ||
-                        !Healths.TryGetComponent(target, out Health targetHealth) ||
-                        targetHealth.IsDead() ||
-                        !WorldTransforms.TryGetComponent(target, out LocalToWorld targetTransform) ||
-                        math.distancesq(transform.Position, targetTransform.Position) > range * range ||
-                        !WorldTransforms.HasComponent(firePoint.Value) ||
-                        !PrefabTransforms.HasComponent(shot.ProjectilePrefab))
+                        !CanStartShot(
+                            target,
+                            transform.Position,
+                            stoppingDistance.Value,
+                            firePoint.Value,
+                            shot.ProjectilePrefab))
                         return;
 
                     shot.PendingTarget = target;
-                    windup.Time = math.max(0f, shot.WindupDuration);
-                    windupEnabled.ValueRW = windup.Time > 0f;
-
-                    startedEvent.Definition = archer;
-                    startedEventEnabled.ValueRW = true;
+                    AbilityUseCase.StartWindup(ref windup, windupEnabled, shot.WindupDuration);
+                    AbilityUseCase.NotifyStarted(archer, ref startedEvent, startedEventEnabled);
                 }
 
                 if (windupEnabled.ValueRO)
@@ -111,24 +105,66 @@ namespace Game.Scripts.Domain.GameEntities.Content.Units.Archer
                 windup.Time = 0f;
 
                 if (ammo.Value < shot.AmmoCost ||
-                    !Healths.TryGetComponent(shotTarget, out Health shotTargetHealth) ||
-                    shotTargetHealth.IsDead() ||
-                    !WorldTransforms.TryGetComponent(firePoint.Value, out LocalToWorld muzzle) ||
-                    !WorldTransforms.TryGetComponent(shotTarget, out LocalToWorld aim) ||
-                    !PrefabTransforms.TryGetComponent(
-                        shot.ProjectilePrefab, out LocalTransform prefabTransform))
+                    !TryQueueShot(
+                        chunkIndex, 
+                        archer,
+                        shotTarget,
+                        firePoint.Value,
+                        shot.ProjectilePrefab))
                     return;
+
+                ammo.Value -= shot.AmmoCost;
+
+                AbilityUseCase.StartCooldown(ref cooldown, cooldownEnabled, shot.CooldownDuration);
+                AbilityUseCase.NotifyExecuted(
+                    shotTarget,
+                    archer,
+                    ref executedEvent,
+                    executedEventEnabled);
+            }
+            
+            private bool CanStartShot(
+                Entity target,
+                float3 archerPosition,
+                float range,
+                Entity firePoint,
+                Entity projectilePrefab)
+            {
+                float rangeSq = range * range;
+                
+                return target != Entity.Null &&
+                       Healths.TryGetComponent(target, out Health targetHealth) &&
+                       !targetHealth.IsDead() &&
+                       WorldTransforms.TryGetComponent(target, out LocalToWorld targetTransform) &&
+                       math.distancesq(archerPosition, targetTransform.Position) <= rangeSq &&
+                       WorldTransforms.HasComponent(firePoint) &&
+                       PrefabTransforms.HasComponent(projectilePrefab);
+            }
+            
+            private bool TryQueueShot(
+                int chunkIndex,
+                Entity archer,
+                Entity target,
+                Entity firePoint,
+                Entity projectilePrefab)
+            {
+                if (!Healths.TryGetComponent(target, out Health targetHealth) ||
+                    targetHealth.IsDead() ||
+                    !WorldTransforms.TryGetComponent(firePoint, out LocalToWorld muzzle) ||
+                    !WorldTransforms.TryGetComponent(target, out LocalToWorld aim) ||
+                    !PrefabTransforms.TryGetComponent(projectilePrefab, out LocalTransform prefabTransform))
+                    return false;
 
                 Entity projectile = ProjectileUseCase.Create(
                     ref Commands,
                     chunkIndex,
-                    shot.ProjectilePrefab,
-                    shotTarget,
+                    projectilePrefab,
+                    target,
                     in muzzle,
                     in aim,
                     in prefabTransform);
 
-                if (Damages.TryGetComponent(shot.ProjectilePrefab, out Damage projectileDamage))
+                if (Damages.TryGetComponent(projectilePrefab, out Damage projectileDamage))
                 {
                     Commands.SetComponent(chunkIndex, projectile, new Damage
                     {
@@ -136,14 +172,7 @@ namespace Game.Scripts.Domain.GameEntities.Content.Units.Archer
                     });
                 }
 
-                ammo.Value -= shot.AmmoCost;
-
-                cooldown.Time = math.max(0f, shot.CooldownDuration);
-                cooldownEnabled.ValueRW = cooldown.Time > 0f;
-
-                executedEvent.Definition = archer;
-                executedEvent.Target = shotTarget;
-                executedEventEnabled.ValueRW = true;
+                return true;
             }
         }
     }
