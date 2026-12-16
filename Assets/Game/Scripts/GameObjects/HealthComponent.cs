@@ -1,0 +1,63 @@
+using System;
+using Fusion;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+namespace Game
+{
+    public sealed class PlayerCameraController : SimulationBehaviour
+    {
+        
+    }
+    
+    [DisallowMultipleComponent]
+    public sealed class HealthComponent : NetworkBehaviour
+    {
+        public event Action DamageTaken;
+        public event Action HealthRestored;
+
+        private static PropertyReader<float> HealthReader =
+            GetPropertyReader<float>(typeof(HealthComponent), nameof(CurrentHealth));
+        
+        [SerializeField] private int _maxHealth;
+
+        [Networked, OnChangedRender(nameof(OnCurrentHealthChanged))]
+        [HideInEditorMode]
+        public float CurrentHealth { get; private set; }
+
+        public bool IsAlive => CurrentHealth > 0;
+        
+        public void Initialize()
+        {
+            CurrentHealth = _maxHealth;
+        }
+
+        [Button]
+        public void Reduce(float value)
+        {
+            if (value <= 0)
+                return;
+
+            CurrentHealth = Mathf.Max(0, CurrentHealth - value);
+        }
+
+        [Button]
+        public void Restore(float value)
+        {
+            if (value <= 0)
+                return;
+
+            CurrentHealth = Mathf.Min(_maxHealth, CurrentHealth + value);
+        }
+
+        private void OnCurrentHealthChanged(NetworkBehaviourBuffer previous)
+        {
+            float previousHealth = HealthReader.Read(previous);
+            
+            if(CurrentHealth < previousHealth)
+                DamageTaken?.Invoke();
+            else if(CurrentHealth > previousHealth)
+                HealthRestored?.Invoke();
+        }
+    }
+}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Fusion.Realtime.dll::Fusion.Photon.Realtime.PhotonAppSettings
   AppSettings:
     AppIdRealtime: 
-    AppIdFusion: c33adf9c-ba17-40fb-833e-a3074e914799
+    AppIdFusion: a14ad76b-7376-4094-8016-7eb0ac192e94
     AppIdQuantum: 
     AppIdChat: 
     AppIdVoice: 
