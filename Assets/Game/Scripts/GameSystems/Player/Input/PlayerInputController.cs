@@ -1,22 +1,32 @@
 using Fusion;
+using Game.Player;
 using UnityEngine;
+using VContainer;
 
 namespace Game
 {
     [DisallowMultipleComponent]
     public sealed class PlayerInputController : NetworkBehaviour
     {
-        [SerializeField] private NetworkObject _character;
+        private PlayerCharacterProvider _characterProvider;
 
+        [Inject]
+        public void Construct(PlayerCharacterProvider characterProvider)
+        {
+            _characterProvider = characterProvider;
+        }
+        
         public override void FixedUpdateNetwork()
         {
             base.FixedUpdateNetwork();
 
-            if (_character == null || !GetInput(out InputData input))
+            NetworkObject character = _characterProvider.Character;
+
+            if (!character || !GetInput(out InputData input))
                 return;
 
-            MovementComponent movement = _character.GetBehaviour<MovementComponent>();
-            FireAIComponent fireAI = _character.GetBehaviour<FireAIComponent>();
+            MovementComponent movement = character.GetBehaviour<MovementComponent>();
+            FireAIComponent fireAI = character.GetBehaviour<FireAIComponent>();
 
             movement.MoveStep(input.MoveDirection, Runner.DeltaTime);
             fireAI.ProcessTick(movement);

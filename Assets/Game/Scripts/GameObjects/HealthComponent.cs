@@ -5,11 +5,6 @@ using UnityEngine;
 
 namespace Game
 {
-    public sealed class PlayerCameraController : SimulationBehaviour
-    {
-        
-    }
-    
     [DisallowMultipleComponent]
     public sealed class HealthComponent : NetworkBehaviour
     {

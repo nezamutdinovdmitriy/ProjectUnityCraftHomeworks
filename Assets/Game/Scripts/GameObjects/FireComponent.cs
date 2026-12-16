@@ -6,6 +6,7 @@ using UnityEngine;
 
 namespace Game
 {
+    // ReSharper disable once UnassignedGetOnlyAutoProperty
     [DisallowMultipleComponent]
     public sealed class FireComponent : NetworkBehaviour
     {

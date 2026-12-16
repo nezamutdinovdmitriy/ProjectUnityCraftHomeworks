@@ -1,14 +1,13 @@
 using Fusion;
-using Game;
+using Game.Scripts.App;
 using UnityEngine;
 
 namespace App.GameSession
 {
     [DisallowMultipleComponent]
-    public sealed partial class GameSessionClient : MonoBehaviour, INetworkRunnerCallbacks
+    public sealed class GameSessionClient : MonoBehaviour
     {
         [SerializeField] private NetworkRunner _runnerPrefab;
-        [SerializeField] private NetworkObject _playerPrefab;
 
         private NetworkRunner _runner;
 
@@ -20,7 +19,8 @@ namespace App.GameSession
             {
                 GameMode = GameMode.AutoHostOrClient,
                 PlayerCount = 2,
-                Scene = SceneRef.FromIndex(1)
+                Scene = SceneRef.FromIndex(1),
+                ObjectProvider = _runner.GetComponent<GameNetworkObjectProvider>()
             });
         }
 
@@ -28,36 +28,8 @@ namespace App.GameSession
         {
             _runner = Instantiate(_runnerPrefab);
             _runner.ProvideInput = true;
-            _runner.AddCallbacks(this);
 
             return _runner;
-        }
-
-        void INetworkRunnerCallbacks.OnPlayerJoined(NetworkRunner runner, PlayerRef player)
-        {
-            if (!runner.IsServer)
-                return;
-
-            NetworkObject playerObject = runner.Spawn(
-                _playerPrefab,
-                Vector3.zero,
-                Quaternion.identity,
-                player,
-                onBeforeSpawned: (_, obj) =>
-                {
-                    obj.GetComponentInChildren<HealthComponent>().Initialize();
-                });
-            
-            runner.SetPlayerObject(player, playerObject);
-        }
-
-        void INetworkRunnerCallbacks.OnPlayerLeft(NetworkRunner runner, PlayerRef player)
-        {
-            if (!runner.IsServer)
-                return;
-
-            NetworkObject playerObject = runner.GetPlayerObject(player);
-            runner.Despawn(playerObject);
         }
     }
 }
