@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 42738313144797694}
   - component: {fileID: 5982370324575046681}
   - component: {fileID: 7126868301793713926}
-  - component: {fileID: -1934486588818418482}
   m_Layer: 0
   m_Name: '[PlayerScope]'
   m_TagString: Untagged
@@ -50,7 +49,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.Scripts.Scopes.PlayerScope
   parentReference:
     TypeName: 
-  autoRun: 1
+  autoRun: 0
   autoInjectGameObjects: []
 --- !u!114 &42738313144797694
 MonoBehaviour:
@@ -72,7 +71,6 @@ MonoBehaviour:
   NetworkedBehaviours:
   - {fileID: 5982370324575046681}
   - {fileID: 7126868301793713926}
-  - {fileID: -1934486588818418482}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &5982370324575046681
 MonoBehaviour:
@@ -99,15 +97,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.Player.PlayerCharacterProvider
   _Character: {fileID: 0}
---- !u!114 &-1934486588818418482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7069242060268647801}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76ef2289ab044ac4b59d7a31d388e24c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game::Game.Player.PlayerCameraPresenter

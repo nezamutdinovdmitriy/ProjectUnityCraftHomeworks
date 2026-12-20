@@ -554,7 +554,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::App.GameSession.GameSessionClient
   _runnerPrefab: {fileID: 4432883993459783962, guid: 79410c9bf4f52ab4d9d299f01fcdcd8c, type: 3}
-  _playerPrefab: {fileID: 42738313144797694, guid: 0b0f3cd8b3b3f5d468cae1e22a44382d, type: 3}
 --- !u!4 &1755450188
 Transform:
   m_ObjectHideFlags: 0
