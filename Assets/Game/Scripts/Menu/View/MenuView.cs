@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Menu
 {
-    public class MenuView : MonoBehaviour
+    public sealed class MenuView : MonoBehaviour
     {
         public event UnityAction PlayButtonClicked
         {
@@ -14,5 +13,10 @@ namespace Menu
         }
         
         [SerializeField] private Button _playButton;
+
+        public void SetPlayButtonInteractable(bool interactable)
+        {
+            _playButton.interactable = interactable;
+        }
     }
 }

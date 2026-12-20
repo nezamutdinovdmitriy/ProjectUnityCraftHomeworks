@@ -52868,7 +52868,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 247
 --- !u!114 &2134370799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53547,15 +53547,15 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8221289369777430747, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
+      propertyPath: _textView
+      value: 
+      objectReference: {fileID: 852186369}
+    - target: {fileID: 8221289369777430747, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
       propertyPath: _playerCamera
       value: 
       objectReference: {fileID: 221285469}
     - target: {fileID: 8221289369777430747, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: _moneyStorageView
-      value: 
-      objectReference: {fileID: 852186369}
-    - target: {fileID: 8221289369777430747, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: _playerSpawnPoints
+      propertyPath: _spawnPointProvider
       value: 
       objectReference: {fileID: 1569224910}
     - target: {fileID: 8918684206796066440, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}

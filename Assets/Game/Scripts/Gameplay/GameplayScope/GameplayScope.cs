@@ -40,12 +40,12 @@ namespace Gameplay
                 throw new InvalidOperationException("NetworkRunner not found.");
 
             builder.RegisterInstance(runner);
-            builder.RegisterEntryPoint<NetworkObjectScopeInitializer>(Lifetime.Scoped);
+            builder.RegisterEntryPoint<NetworkObjectScopeInitializer>();
         }
         
         private void ConfigurePlayers(IContainerBuilder builder)
         {
-            builder.Register<PlayerCharacterSpawner>(Lifetime.Scoped)
+            builder.Register<PlayerCharacterSpawner>(Lifetime.Singleton)
                 .WithParameter(_characterPrefab)
                 .WithParameter(_spawnPointProvider);
 

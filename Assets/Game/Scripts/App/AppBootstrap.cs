@@ -1,7 +1,7 @@
 using UnityEngine;
 using VContainer.Unity;
 
-namespace Game.App
+namespace App
 {
     [DisallowMultipleComponent, DefaultExecutionOrder(-10000)]
     public sealed class AppBootstrap : MonoBehaviour

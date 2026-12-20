@@ -103,7 +103,7 @@ MonoBehaviour:
   _movementSpeed: 6
   _rotationSpeed: 760
   _rotationDeadZone: 0.001
-  _Direction: {x: 0, y: 0, z: 0}
+  _MoveDirection: {x: 0, y: 0, z: 0}
 --- !u!114 &4546621411488106961
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132,11 +132,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.FireComponent
   _damage: 5
   _firePoint: {fileID: 3862621573658044525}
-  _fireDistance: 15
+  _range: 0
   _hitMask:
     serializedVersion: 2
     m_Bits: 128
-  _FireAimPoint: {x: 0, y: 0, z: 0}
+  _AimPoint: {x: 0, y: 0, z: 0}
   _fireDelay: 0.33
   _fireCooldown: 0.833
 --- !u!114 &6030675605584882925
@@ -151,8 +151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e24e703bd1c7483cb24185b8617112f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireAIComponent
-  _radius: 15
-  _layerMask:
+  _targetingRadius: 0
+  _targetMask:
     serializedVersion: 2
     m_Bits: 64
   _stationaryDelay: 0.2
@@ -318,7 +318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ca6c49feeb04ef4ebe4d4e7c7b292a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireView
-  _fireComponent: {fileID: 3517069705271943995}
+  _hitscanWeapon: {fileID: 3517069705271943995}
   _arrowPrefab: {fileID: 935040855733498142, guid: e144f4fff9860bb4c836bc81264974ff, type: 3}
   _animator: {fileID: 7705296155306509989}
 --- !u!1001 &7763271436874195781

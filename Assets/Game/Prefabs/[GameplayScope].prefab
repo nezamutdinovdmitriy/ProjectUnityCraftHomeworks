@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2678979737568173407}
   - component: {fileID: 8654682632319781685}
   m_Layer: 0
-  m_Name: '[MoneyStorage]'
+  m_Name: '[SharedWallet]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -185,8 +185,8 @@ MonoBehaviour:
     RawGuidValue: 0b0f3cd8b3b3f5d468cae1e22a44382d
   _characterPrefab:
     RawGuidValue: 343607b7b8f81424d97be5e61fc664d6
-  _playerSpawnPoints: {fileID: 0}
+  _spawnPointProvider: {fileID: 0}
   _playerManager: {fileID: 6307573637074448099}
   _playerCamera: {fileID: 0}
-  _moneyStorage: {fileID: 8654682632319781685}
-  _moneyStorageView: {fileID: 0}
+  _sharedWallet: {fileID: 8654682632319781685}
+  _textView: {fileID: 0}

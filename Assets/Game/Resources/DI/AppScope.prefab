@@ -48,3 +48,4 @@ MonoBehaviour:
     TypeName: 
   autoRun: 1
   autoInjectGameObjects: []
+  _runnerPrefab: {fileID: 4432883993459783962, guid: 79410c9bf4f52ab4d9d299f01fcdcd8c, type: 3}

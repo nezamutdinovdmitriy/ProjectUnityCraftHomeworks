@@ -1,5 +1,8 @@
 using System;
-using App.GameSession;
+using App;
+using Cysharp.Threading.Tasks;
+using Fusion;
+using UnityEngine;
 using VContainer.Unity;
 
 namespace Menu
@@ -7,20 +10,31 @@ namespace Menu
     public class MenuPresenter : IInitializable, IDisposable
     {
         private readonly MenuView _view;
-        private readonly GameSessionLauncher _sessionLauncher;
+        private readonly GameSessionClient _sessionClient;
         
-        public MenuPresenter(MenuView view, GameSessionLauncher sessionLauncher)
+        public MenuPresenter(MenuView view, GameSessionClient sessionClient)
         {
             _view = view; 
-            _sessionLauncher = sessionLauncher;
+            _sessionClient = sessionClient;
         }
 
         public void Initialize() => _view.PlayButtonClicked += OnPlayButtonClicked;
         public void Dispose() => _view.PlayButtonClicked -= OnPlayButtonClicked;
 
-        private void OnPlayButtonClicked()
+        private async void OnPlayButtonClicked()
         {
-            _sessionLauncher.StartSession();
+            _view.SetPlayButtonInteractable(false);
+            
+            StartGameResult result = await _sessionClient.StartGameAsync();
+
+            if (result?.Ok == true)
+                return;
+            
+            if(result != null)
+                Debug.LogError(result);
+
+            if (_view)
+                _view.SetPlayButtonInteractable(true);
         }
     }
 }
