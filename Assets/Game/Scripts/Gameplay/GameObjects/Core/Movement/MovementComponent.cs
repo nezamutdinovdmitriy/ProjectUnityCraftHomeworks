@@ -27,6 +27,8 @@ namespace Gameplay
             RotateTowards(direction, deltaTime);
         }
 
+        public void Stop() => MoveDirection = Vector3.zero;
+
         public void RotateTowards(Vector3 direction, float deltaTime)
         {
             if (direction.sqrMagnitude <= _rotationDeadZone * _rotationDeadZone)

@@ -10,6 +10,7 @@ namespace Gameplay
     {
         public event Action DamageTaken;
         public event Action HealthRestored;
+        public event Action Died;
 
         private static PropertyReader<float> HealthReader =
             GetPropertyReader<float>(typeof(HealthComponent), nameof(CurrentHealth));
@@ -22,18 +23,18 @@ namespace Gameplay
 
         public bool IsAlive => CurrentHealth > 0;
         
-        public void Initialize()
-        {
-            CurrentHealth = _maxHealth;
-        }
+        public void Initialize() => CurrentHealth = _maxHealth;
 
         [Button]
         public void Reduce(float value)
         {
-            if (value <= 0)
+            if (value <= 0 || !IsAlive)
                 return;
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - value);
+            
+            if(!IsAlive && HasStateAuthority)
+                Died?.Invoke();
         }
 
         [Button]
@@ -48,8 +49,8 @@ namespace Gameplay
         private void OnCurrentHealthChanged(NetworkBehaviourBuffer previous)
         {
             float previousHealth = HealthReader.Read(previous);
-            
-            if(CurrentHealth < previousHealth)
+
+            if (CurrentHealth < previousHealth)
                 DamageTaken?.Invoke();
             else if(CurrentHealth > previousHealth)
                 HealthRestored?.Invoke();

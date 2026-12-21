@@ -1,6 +1,7 @@
 using System;
 using Fusion;
 using Game.UI;
+using Gameplay.Enemy;
 using Unity.Cinemachine;
 using UnityEngine;
 using VContainer;
@@ -14,10 +15,16 @@ namespace Gameplay
         [SerializeField]
         private NetworkPrefabRef _playerPrefab;
         [SerializeField] private NetworkPrefabRef _characterPrefab;
-        [SerializeField] private SpawnPointProvider _spawnPointProvider;
+        [SerializeField] private SpawnPointProvider _playerSpawnPoints;
         [SerializeField] private PlayerManager _playerManager;
         [SerializeField] private CinemachineCamera _playerCamera;
 
+        [Space(5), Header("Enemy")]
+        [SerializeField]
+        private EnemyConfig _enemyConfig;
+        [SerializeField] private EnemyWaveController _enemyWaveController;
+        [SerializeField] private SpawnPointProvider _enemySpawnPoints;
+        
         [Space(5)]
         [Header("Wallet")]
         [SerializeField]
@@ -30,6 +37,7 @@ namespace Gameplay
 
             ConfigureNetwork(builder);
             ConfigurePlayers(builder);
+            ConfigureEnemies(builder);
             ConfigureSharedWallet(builder);
         }
 
@@ -42,13 +50,22 @@ namespace Gameplay
             builder.RegisterInstance(runner);
             builder.RegisterEntryPoint<NetworkObjectScopeInitializer>();
         }
+
+        private void ConfigureEnemies(IContainerBuilder builder)
+        {
+            builder.Register<EnemySpawner>(Lifetime.Singleton)
+                .WithParameter(_enemyConfig)
+                .WithParameter(_enemySpawnPoints);
+
+            builder.RegisterComponent(_enemyWaveController);
+        }
         
         private void ConfigurePlayers(IContainerBuilder builder)
         {
             builder.Register<PlayerCharacterSpawner>(Lifetime.Singleton)
                 .WithParameter(_characterPrefab)
-                .WithParameter(_spawnPointProvider);
-
+                .WithParameter(_playerSpawnPoints);
+            
             builder.RegisterComponent(_playerManager)
                 .WithParameter(_playerPrefab);
             

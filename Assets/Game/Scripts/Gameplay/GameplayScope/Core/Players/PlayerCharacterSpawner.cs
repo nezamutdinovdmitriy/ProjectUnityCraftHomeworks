@@ -6,6 +6,8 @@ namespace Gameplay
 {
     public class PlayerCharacterSpawner
     {
+        private static readonly NetworkRunner.OnBeforeSpawned s_OnBeforeSpawned = InitializeCharacter;
+        
         private readonly NetworkPrefabRef _characterPrefab;
         private readonly SpawnPointProvider _spawnPointProvider;
 
@@ -30,7 +32,7 @@ namespace Gameplay
                 spawnPoint.position,
                 spawnPoint.rotation,
                 playerObject.InputAuthority,
-                onBeforeSpawned: InitializeCharacter);
+                onBeforeSpawned: s_OnBeforeSpawned);
         }
 
         public void Despawn(NetworkObject playerObject)

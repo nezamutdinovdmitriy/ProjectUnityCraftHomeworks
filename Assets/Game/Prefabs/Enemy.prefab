@@ -12,7 +12,10 @@ GameObject:
   - component: {fileID: 216082409229877555}
   - component: {fileID: 4486816521478149374}
   - component: {fileID: 394601963918282929}
+  - component: {fileID: 7298273068924375806}
   - component: {fileID: 1902957722581306382}
+  - component: {fileID: 805051428891172261}
+  - component: {fileID: 1925066302622220723}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -92,12 +95,55 @@ MonoBehaviour:
   SortKey: 3303553519
   SendPriority: 1
   EnableInterpolation: 1
-  Flags: 262146
+  Flags: 262402
   NestedObjects: []
   NetworkedBehaviours:
+  - {fileID: 7298273068924375806}
   - {fileID: 4486816521478149374}
   - {fileID: 1902957722581306382}
+  - {fileID: 805051428891172261}
+  - {fileID: 1925066302622220723}
   ForceRemoteRenderTimeframe: 0
+--- !u!114 &7298273068924375806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011030080782938114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 158639473, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkTransform
+  _stateAuthorityChangeErrorCorrectionDelta: 0
+  SyncScale: 0
+  SyncParent: 0
+  _autoAOIOverride: 1
+  ConfigFlags: 0
+  PhysicsSettings:
+    ForecastEnabled: 1
+    DebugPhysics: 0
+    GravityForecast: 2
+    MaxExtrapolationTime: 0.15
+    MinLinearDetectedError: 0.02
+    MinAngularDetectedError: 3
+    MaxLinearError: 0
+    MaxAngularError: 0
+    LowCorrectionProgressThreshold: 0.015
+    HighErrorSimilarityThreshold: 1
+    MaxErrorTotalTime: 0.5
+    MaxRemoteSleepIgnoreTime: 0.5
+    ErrorCorrectionType: 0
+    LinearVelCorrectionMul: 1
+    AngularVelCorrectionMul: 1
+    PositionCorrectionLerp: 0.15
+    RotationCorrectionLerp: 0.15
+    Spring: 75
+    Damper: 2
+    MinImpactfulCollisionAlignment: 0.3
+    ImpactStartCorrectionTime: 0.1
+    ImpactCorrectionTimeComplete: 0.3
 --- !u!114 &1902957722581306382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,6 +158,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game::Game.HealthComponent
   _maxHealth: 100
   _CurrentHealth: 0
+--- !u!114 &805051428891172261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011030080782938114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f0221c516a14b048356c907916b21aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.MovementComponent
+  _movementSpeed: 2
+  _rotationSpeed: 360
+  _rotationDeadZone: 0.001
+  _MoveDirection: {x: 0, y: 0, z: 0}
+--- !u!114 &1925066302622220723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011030080782938114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 512380fef991460c955d26d8c890f44e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.MoveToTargetComponent
+  _reachDistance: 0.25
 --- !u!1 &6213241082055953770
 GameObject:
   m_ObjectHideFlags: 0

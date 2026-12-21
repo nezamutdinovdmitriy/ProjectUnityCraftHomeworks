@@ -131,6 +131,72 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 643525ad188540e6a66740380f267d2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.Player.PlayerManager
+--- !u!1 &5583616378975857116
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7481709937728470501}
+  - component: {fileID: 390076827285690018}
+  - component: {fileID: 3783391286063509264}
+  m_Layer: 0
+  m_Name: '[EnemyWaveController]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7481709937728470501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583616378975857116}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6876977920595049079}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &390076827285690018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583616378975857116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 2848731068
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 3783391286063509264}
+  ForceRemoteRenderTimeframe: 0
+--- !u!114 &3783391286063509264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5583616378975857116}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7b731add2874823a8612f8db4f595a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.Enemy.EnemyWaveController
+  _target: {fileID: 0}
 --- !u!1 &8918684206796066440
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,6 +229,7 @@ Transform:
   m_Children:
   - {fileID: 4909991549782735531}
   - {fileID: 7724144936587141845}
+  - {fileID: 7481709937728470501}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8221289369777430747
@@ -185,8 +252,11 @@ MonoBehaviour:
     RawGuidValue: 0b0f3cd8b3b3f5d468cae1e22a44382d
   _characterPrefab:
     RawGuidValue: 343607b7b8f81424d97be5e61fc664d6
-  _spawnPointProvider: {fileID: 0}
+  _playerSpawnPoints: {fileID: 0}
   _playerManager: {fileID: 6307573637074448099}
   _playerCamera: {fileID: 0}
+  _enemyConfig: {fileID: 11400000, guid: 59764f096cccf124b8b56eeeb5dc6bf7, type: 2}
+  _enemyWaveController: {fileID: 3783391286063509264}
+  _enemySpawnPoints: {fileID: 0}
   _sharedWallet: {fileID: 8654682632319781685}
   _textView: {fileID: 0}
