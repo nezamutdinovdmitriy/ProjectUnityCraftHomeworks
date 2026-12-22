@@ -4,11 +4,27 @@ namespace Gameplay
 {
     public class HealthView : MonoBehaviour
     {
-        [SerializeField] private HealthComponent _health;
+        private static readonly int IsDead = Animator.StringToHash(nameof(IsDead));
+        private static readonly int Hit = Animator.StringToHash(nameof(Hit));
+        private static readonly int Heal = Animator.StringToHash(nameof(Heal));
         
-        private void OnEnable() => _health.DamageTaken += OnDamageTaken;
-        private void OnDisable() => _health.DamageTaken -= OnDamageTaken;
+        [SerializeField] private HealthComponent _health;
+        [SerializeField] private Animator _animator;
 
-        private void OnDamageTaken() => Debug.Log("[HealthView] OnDamageTaken invoked!");
+        private void OnEnable() => _health.HealthChanged += OnHealthChanged;
+        private void OnDisable() => _health.HealthChanged -= OnHealthChanged;
+
+        private void OnHealthChanged(float previous, float current)
+        {
+            // _animator.SetBool(IsDead, current);
+            //
+            // if (current <= 0 || previous <= 0)
+            //     return;
+            //
+            // if(current < previous)
+            //     _animator.SetTrigger(Hit);
+            // else if(current > previous)
+            //     _animator.SetTrigger(Heal);
+        }
     }
 }

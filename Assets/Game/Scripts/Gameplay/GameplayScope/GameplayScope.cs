@@ -1,7 +1,6 @@
 using System;
 using Fusion;
 using Game.UI;
-using Gameplay.Enemy;
 using Unity.Cinemachine;
 using UnityEngine;
 using VContainer;
@@ -24,51 +23,95 @@ namespace Gameplay
         private EnemyConfig _enemyConfig;
         [SerializeField] private EnemyWaveController _enemyWaveController;
         [SerializeField] private SpawnPointProvider _enemySpawnPoints;
-        
+        [SerializeField] private EnemyLifecycle _enemyLifecycle;
+
         [Space(5)]
         [Header("Wallet")]
         [SerializeField]
         private SharedWallet _sharedWallet;
         [SerializeField] private TextView _textView;
-        
+
         protected override void Configure(IContainerBuilder builder)
         {
             base.Configure(builder);
 
-            ConfigureNetwork(builder);
+            NetworkRunner runner = ConfigureNetwork(builder);
+
             ConfigurePlayers(builder);
-            ConfigureEnemies(builder);
+
+            ConfigureEnemies(builder, runner);
+
             ConfigureSharedWallet(builder);
         }
 
-        private void ConfigureNetwork(IContainerBuilder builder)
+        private NetworkRunner ConfigureNetwork(IContainerBuilder builder)
         {
             NetworkRunner runner = NetworkRunner.GetRunnerForGameObject(gameObject);
-            if(runner == null)
+            if (runner == null)
                 throw new InvalidOperationException("NetworkRunner not found.");
 
             builder.RegisterInstance(runner);
             builder.RegisterEntryPoint<NetworkObjectScopeInitializer>();
+
+            return runner;
         }
 
-        private void ConfigureEnemies(IContainerBuilder builder)
+        private void ConfigureEnemies(IContainerBuilder builder, NetworkRunner runner)
         {
             builder.Register<EnemySpawner>(Lifetime.Singleton)
                 .WithParameter(_enemyConfig)
                 .WithParameter(_enemySpawnPoints);
 
+            builder.Register<EnemyDeathCondition>(Lifetime.Singleton)
+                .As<IEnemyEliminationCondition>();
+
+            builder.Register<EnemyReachedPortalCondition>(Lifetime.Singleton)
+                .As<IEnemyEliminationCondition>();
+
+            ConfigureEnemyLifecycle(builder, runner);
+
             builder.RegisterComponent(_enemyWaveController);
         }
-        
+
+        private void ConfigureEnemyLifecycle(IContainerBuilder builder, NetworkRunner runner)
+        {
+            builder.RegisterComponent(_enemyLifecycle);
+
+            if (!runner.IsServer)
+                return;
+
+            builder.RegisterBuildCallback(_ =>
+            {
+                _enemyLifecycle.Initialize();
+                runner.AddGlobal(_enemyLifecycle);
+            });
+
+            builder.RegisterDisposeCallback(_ =>
+            {
+                try
+                {
+                    if (runner &&
+                        runner.IsRunning &&
+                        _enemyLifecycle &&
+                        _enemyLifecycle.Runner == runner)
+                        runner.RemoveGlobal(_enemyLifecycle);
+                }
+                finally
+                {
+                    _enemyLifecycle.Shutdown();
+                }
+            });
+        }
+
         private void ConfigurePlayers(IContainerBuilder builder)
         {
             builder.Register<PlayerCharacterSpawner>(Lifetime.Singleton)
                 .WithParameter(_characterPrefab)
                 .WithParameter(_playerSpawnPoints);
-            
+
             builder.RegisterComponent(_playerManager)
                 .WithParameter(_playerPrefab);
-            
+
             builder.RegisterInstance(_playerCamera);
         }
 

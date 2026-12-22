@@ -130,9 +130,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b606d39089184a8b90ff20480952707c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireComponent
-  _damage: 5
+  _damage: 1
   _firePoint: {fileID: 3862621573658044525}
-  _range: 0
+  _range: 10
   _hitMask:
     serializedVersion: 2
     m_Bits: 128
@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e24e703bd1c7483cb24185b8617112f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireAIComponent
-  _targetingRadius: 0
+  _targetingRadius: 10
   _targetMask:
     serializedVersion: 2
     m_Bits: 64

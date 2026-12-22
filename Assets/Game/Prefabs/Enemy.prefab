@@ -156,7 +156,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19e7c2667425486c9e73aec87e133803, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.HealthComponent
-  _maxHealth: 100
+  _maxHealth: 1
   _CurrentHealth: 0
 --- !u!114 &805051428891172261
 MonoBehaviour:
@@ -285,6 +285,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.HealthView
   _health: {fileID: 1902957722581306382}
+  _animator: {fileID: 0}
 --- !u!1 &7136196916883076713
 GameObject:
   m_ObjectHideFlags: 0

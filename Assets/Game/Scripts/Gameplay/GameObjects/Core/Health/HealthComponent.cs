@@ -8,9 +8,8 @@ namespace Gameplay
     [DisallowMultipleComponent]
     public sealed class HealthComponent : NetworkBehaviour
     {
-        public event Action DamageTaken;
-        public event Action HealthRestored;
-        public event Action Died;
+        public event Action<HealthComponent> Died;
+        public event Action<float, float> HealthChanged;
 
         private static PropertyReader<float> HealthReader =
             GetPropertyReader<float>(typeof(HealthComponent), nameof(CurrentHealth));
@@ -33,8 +32,8 @@ namespace Gameplay
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - value);
             
-            if(!IsAlive && HasStateAuthority)
-                Died?.Invoke();
+            if(!IsAlive)
+                Died?.Invoke(this);
         }
 
         [Button]
@@ -50,10 +49,7 @@ namespace Gameplay
         {
             float previousHealth = HealthReader.Read(previous);
 
-            if (CurrentHealth < previousHealth)
-                DamageTaken?.Invoke();
-            else if(CurrentHealth > previousHealth)
-                HealthRestored?.Invoke();
+            HealthChanged?.Invoke(previousHealth, CurrentHealth);
         }
     }
 }

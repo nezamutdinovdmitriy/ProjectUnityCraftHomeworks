@@ -8,7 +8,7 @@ namespace Gameplay
     [RequireComponent(typeof(MovementComponent))]
     public class MoveToTargetComponent : NetworkBehaviour
     {
-        public event Action TargetReached;
+        public event Action<MoveToTargetComponent> TargetReached;
 
         [SerializeField, Min(0.01f)]
         private float _reachDistance = 0.25f;
@@ -43,7 +43,7 @@ namespace Gameplay
                 _target = null;
                 _movementComponent.Stop();
 
-                TargetReached?.Invoke();
+                TargetReached?.Invoke(this);
                 return;
             }
 
