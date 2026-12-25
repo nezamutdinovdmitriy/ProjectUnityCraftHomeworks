@@ -136,7 +136,6 @@ MonoBehaviour:
   _hitMask:
     serializedVersion: 2
     m_Bits: 128
-  _AimPoint: {x: 0, y: 0, z: 0}
   _fireDelay: 0.33
   _fireCooldown: 0.833
 --- !u!114 &6030675605584882925
@@ -154,7 +153,7 @@ MonoBehaviour:
   _targetingRadius: 10
   _targetMask:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 128
   _stationaryDelay: 0.2
 --- !u!114 &5412355639268373221
 MonoBehaviour:

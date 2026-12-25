@@ -27,10 +27,10 @@ namespace Gameplay
                 return;
 
             MovementComponent movement = character.GetBehaviour<MovementComponent>();
-            AutoFireController autoFireController = character.GetBehaviour<AutoFireController>();
+            AutoFireComponent autoFire = character.GetBehaviour<AutoFireComponent>();
 
             movement.MoveStep(input.MoveDirection, Runner.DeltaTime);
-            autoFireController.ProcessTick(movement);
+            autoFire.ProcessTick(movement);
         }
     }
 }

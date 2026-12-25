@@ -11,6 +11,7 @@ namespace Gameplay
     public sealed class HitscanWeapon : NetworkBehaviour
     {
         public event Action FireStarted;
+        public event Action FireCanceled;
         public event Action<ShotData> Fired;
 
         [Header("Settings")]
@@ -18,9 +19,6 @@ namespace Gameplay
         [SerializeField] private Transform _firePoint;
         [SerializeField] private float _range;
         [SerializeField] private LayerMask _hitMask;
-
-        [Networked]
-        public Vector3 AimPoint { get; private set; }
         
         [Space]
         [Header("Timers")]
@@ -30,11 +28,14 @@ namespace Gameplay
 
         private ushort _localFireStartedCount;
         private ushort _localShotCount;
+        private bool _wasPreparing;
 
         public bool IsPreparingShot => FireDelayTimer.IsRunning;
         public bool IsOnCooldown => !CooldownTimer.ExpiredOrNotRunning(Runner);
         public Vector3 FireOrigin => _firePoint.position;
         public float Range => _range;
+
+        public LayerMask HitMask => _hitMask;
 
         [Networked]
         private TickTimer FireDelayTimer { get; set; }
@@ -57,18 +58,24 @@ namespace Gameplay
 
             _localFireStartedCount = FireStartedCount;
             _localShotCount = ShotCount;
-
+            _wasPreparing = false;
         }
 
         public override void Render()
         {
             base.Render();
 
-            while (_localFireStartedCount < FireStartedCount)
-            {
+            bool preparing = IsPreparingShot;
+            bool newStart = FireStartedCount != _localFireStartedCount;
+            bool released = ShotCount > _localShotCount;
+
+            if (preparing && (!_wasPreparing || newStart))
                 FireStarted?.Invoke();
-                _localFireStartedCount++;
-            }
+            else if(_wasPreparing && !preparing && !released)
+                FireCanceled?.Invoke();
+
+            _wasPreparing = preparing;
+            _localFireStartedCount = FireStartedCount;
 
             while (_localShotCount < ShotCount)
             {
@@ -79,50 +86,36 @@ namespace Gameplay
                 _localShotCount++;
             }
         }
+        
+        public void CancelFire() => FireDelayTimer = default;
 
-        public void CancelFire()
-        {
-            FireDelayTimer = default;
-        }
-
-        public bool TryFire()
+        public bool TryFire(Vector3 aimPoint)
         {
             if (!FireDelayTimer.Expired(Runner))
                 return false;
 
             FireDelayTimer = default;
-            ExecuteShot();
+            
+            ExecuteShot(aimPoint);
             
             return true;
         }
-        
-        // public override void FixedUpdateNetwork()
-        // {
-        //     base.FixedUpdateNetwork();
-        //
-        //     if (!FireDelayTimestamp.Expired(Runner))
-        //         return;
-        //     
-        //     FireDelayTimestamp = default;
-        //     FireInternal();
-        // }
 
-        public void StartFire(Vector3 aimPoint)
+        public void StartFire()
         {
             if (IsPreparingShot || IsOnCooldown)
                 return;
-
-            AimPoint = aimPoint;
             
             FireDelayTimer = TickTimer.CreateFromSeconds(Runner, _fireDelay);
             FireStartedCount++;
         }
 
-        private void ExecuteShot()
+        private void ExecuteShot(Vector3 aimPoint)
         {
             HitboxManager hitboxManager = Runner.LagCompensation;
+            
             Vector3 startPosition = _firePoint.position;
-            Vector3 direction = (AimPoint - startPosition).normalized;
+            Vector3 direction = (aimPoint - startPosition).normalized;
             Vector3 endPosition;
 
             const HitOptions hitOptions =
@@ -142,7 +135,6 @@ namespace Gameplay
 
             if (wasHit)
             {
-                HitType hitType = hit.Type;
                 ApplyDamage(hit);
                 endPosition = hit.Point;
             }
