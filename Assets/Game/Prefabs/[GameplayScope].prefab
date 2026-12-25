@@ -175,7 +175,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c126a966276e44c2a21907e991e46eda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Gameplay.EnemyLifecycle
-  _priorityOrder: 0000000001000000
+  _rules:
+  - Reason: 0
+    DespawnDelayTicks: 0
+  - Reason: 1
+    DespawnDelayTicks: 0
 --- !u!1 &5583616378975857116
 GameObject:
   m_ObjectHideFlags: 0

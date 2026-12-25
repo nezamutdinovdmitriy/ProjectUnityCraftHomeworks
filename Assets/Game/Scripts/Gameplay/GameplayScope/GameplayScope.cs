@@ -82,23 +82,18 @@ namespace Gameplay
 
             builder.RegisterBuildCallback(_ =>
             {
-                _enemyLifecycle.Initialize();
                 runner.AddGlobal(_enemyLifecycle);
             });
 
             builder.RegisterDisposeCallback(_ =>
             {
-                try
+                if (runner &&
+                    runner.IsRunning &&
+                    !runner.IsShutdown&&
+                    _enemyLifecycle &&
+                    _enemyLifecycle.Runner == runner)
                 {
-                    if (runner &&
-                        runner.IsRunning &&
-                        _enemyLifecycle &&
-                        _enemyLifecycle.Runner == runner)
-                        runner.RemoveGlobal(_enemyLifecycle);
-                }
-                finally
-                {
-                    _enemyLifecycle.Shutdown();
+                    runner.RemoveGlobal(_enemyLifecycle);
                 }
             });
         }

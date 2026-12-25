@@ -130,12 +130,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b606d39089184a8b90ff20480952707c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireComponent
-  _damage: 1
   _firePoint: {fileID: 3862621573658044525}
-  _range: 10
   _hitMask:
     serializedVersion: 2
     m_Bits: 128
+  _damage: 1
+  _range: 10
+  _fireSpeed: 2
   _fireDelay: 0.33
   _fireCooldown: 0.833
 --- !u!114 &6030675605584882925
@@ -150,10 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e24e703bd1c7483cb24185b8617112f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireAIComponent
-  _targetingRadius: 10
-  _targetMask:
-    serializedVersion: 2
-    m_Bits: 128
   _stationaryDelay: 0.2
 --- !u!114 &5412355639268373221
 MonoBehaviour:
@@ -318,7 +315,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.FireView
   _hitscanWeapon: {fileID: 3517069705271943995}
-  _arrowPrefab: {fileID: 935040855733498142, guid: e144f4fff9860bb4c836bc81264974ff, type: 3}
+  _hitscanProjectilePrefab: {fileID: 935040855733498142, guid: e144f4fff9860bb4c836bc81264974ff, type: 3}
   _animator: {fileID: 7705296155306509989}
 --- !u!1001 &7763271436874195781
 PrefabInstance:

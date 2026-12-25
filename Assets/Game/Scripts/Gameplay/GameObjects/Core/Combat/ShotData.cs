@@ -7,6 +7,8 @@ namespace Gameplay
     {
         public Vector3Compressed Start;
         public Vector3Compressed End;
-        public HitType HitType;
+
+        public Tick FireTick;
+        public Tick ImpactTick;
     }
 }

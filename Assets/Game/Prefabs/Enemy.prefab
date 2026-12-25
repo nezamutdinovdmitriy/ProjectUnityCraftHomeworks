@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 4010362202926120242}
   - component: {fileID: 216082409229877555}
-  - component: {fileID: 4486816521478149374}
   - component: {fileID: 394601963918282929}
+  - component: {fileID: 4486816521478149374}
+  - component: {fileID: 124763201787681677}
   - component: {fileID: 7298273068924375806}
   - component: {fileID: 1902957722581306382}
   - component: {fileID: 805051428891172261}
@@ -62,24 +63,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2, z: 1}
   m_Center: {x: 0, y: 1, z: 0}
---- !u!114 &4486816521478149374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1011030080782938114}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 1039544458, guid: e725a070cec140c4caffb81624c8c787, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.HitboxRoot
-  Config: 3
-  BroadRadius: 1.2
-  Offset: {x: 0, y: 1, z: 0}
-  GizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  Hitboxes:
-  - {fileID: 9158937479272105093}
 --- !u!114 &394601963918282929
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,6 +87,36 @@ MonoBehaviour:
   - {fileID: 805051428891172261}
   - {fileID: 1925066302622220723}
   ForceRemoteRenderTimeframe: 0
+--- !u!114 &4486816521478149374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011030080782938114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 1039544458, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.HitboxRoot
+  Config: 3
+  BroadRadius: 1.2
+  Offset: {x: 0, y: 1, z: 0}
+  GizmosColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  Hitboxes:
+  - {fileID: 9158937479272105093}
+--- !u!114 &124763201787681677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011030080782938114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ed34f9c34fa4b4bb1398810de776cb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.Enemy
 --- !u!114 &7298273068924375806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -170,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f0221c516a14b048356c907916b21aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Gameplay.MovementComponent
-  _movementSpeed: 2
+  _movementSpeed: 0.03
   _rotationSpeed: 360
   _rotationDeadZone: 0.001
   _MoveDirection: {x: 0, y: 0, z: 0}
@@ -285,9 +298,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.HealthView
   _visual: {fileID: 4406589717359184937}
-  _health: {fileID: 1902957722581306382}
   _animator: {fileID: 4406589717366456297}
+  _health: {fileID: 1902957722581306382}
   _deathVfx: {fileID: 5511031309674076297}
+  _damageVfx: {fileID: 0}
 --- !u!1 &7136196916883076713
 GameObject:
   m_ObjectHideFlags: 0

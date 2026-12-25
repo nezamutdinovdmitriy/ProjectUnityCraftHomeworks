@@ -9,7 +9,7 @@ namespace Gameplay
         private static readonly int CancelFire = Animator.StringToHash(nameof(CancelFire));
         
         [SerializeField] private HitscanWeapon _hitscanWeapon;
-        [SerializeField] private ArrowView _arrowPrefab;
+        [SerializeField] private HitscanProjectileView _hitscanProjectilePrefab;
         [SerializeField] private Animator _animator;
 
         private void OnEnable()
@@ -40,12 +40,12 @@ namespace Gameplay
 
         private void OnFired(ShotData data)
         {
-            ArrowView arrow = Instantiate(
-                _arrowPrefab,
+            HitscanProjectileView hitscanProjectile = Instantiate(
+                _hitscanProjectilePrefab,
                 data.Start,
                 Quaternion.identity);
 
-            arrow.Play(data);
+            hitscanProjectile.Play(data, _hitscanWeapon.Runner, _hitscanWeapon.Object.RenderTimeframe);
         }
     }
 }
