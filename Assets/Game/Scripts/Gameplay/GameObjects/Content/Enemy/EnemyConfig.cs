@@ -10,10 +10,12 @@ namespace Gameplay
         [SerializeField] private int _damage = 1;
         [SerializeField] private float _playerDamageCooldown = 1f;
         [SerializeField] private Vector2Int _reward;
+        [SerializeField] private float _deathDespawnDelay;
 
         public NetworkPrefabRef Prefab => _prefab;
         public int Damage => _damage;
         public float PlayerDamageCooldown => _playerDamageCooldown;
         public Vector2Int Reward => _reward;
+        public float DeathDespawnDelay => _deathDespawnDelay;
     }
 }

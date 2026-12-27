@@ -8,18 +8,12 @@ namespace Gameplay
 {
     public sealed class EnemyLifecycle : SimulationBehaviour, IAfterTick, ISpawned, IDespawned
     {
-        [Serializable]
-        private struct EliminationRule
-        {
-            public EnemyEliminationReason Reason;
-
-            [Min(0)] public int DespawnDelayTicks;
-        }
-
         public event Action<NetworkObject, EnemyEliminationReason> Eliminated;
 
-        [SerializeField] private EliminationRule[] _rules = Array.Empty<EliminationRule>();
+        [SerializeField] private EnemyEliminationReason[] _priorityOrder =
+            Array.Empty<EnemyEliminationReason>();
 
+        private EnemyConfig _config;
         private EnemySpawner _spawner;
         private IReadOnlyList<IEnemyEliminationCondition> _conditions;
 
@@ -36,9 +30,11 @@ namespace Gameplay
 
         [Inject]
         public void Construct(
+            EnemyConfig config,
             EnemySpawner spawner,
             IReadOnlyList<IEnemyEliminationCondition> conditions)
         {
+            _config = config;
             _spawner = spawner;
             _conditions = conditions;
 
@@ -155,8 +151,9 @@ namespace Gameplay
 
             Unsubscribe(enemy);
 
-            EliminationRule rule = _rules[_priorities[reason]];
-            int delayTicks = rule.DespawnDelayTicks;
+            int delayTicks = reason == EnemyEliminationReason.Killed
+                ? Mathf.CeilToInt(_config.DeathDespawnDelay * Runner.TickRate)
+                : 0;
 
             NetworkId id = enemy.Id;
 
@@ -192,17 +189,17 @@ namespace Gameplay
 
         private void InitializePriorities()
         {
-            for (int i = 0; i < _rules.Length; i++)
+            for (int i = 0; i < _priorityOrder.Length; i++)
             {
-                EliminationRule rule = _rules[i];
+                EnemyEliminationReason reason = _priorityOrder[i];
 
-                if (!_priorities.TryAdd(rule.Reason, i))
-                    throw new InvalidOperationException($"Duplicate elimination reason: {rule.Reason}");
+                if (!_priorities.TryAdd(reason, i))
+                    throw new InvalidOperationException($"Duplicate elimination reason: {reason}");
             }
 
             foreach (IEnemyEliminationCondition condition in _conditions)
                 if (!_priorities.ContainsKey(condition.Reason))
-                    throw new InvalidOperationException($"Missing elimination rule: {condition.Reason}");
+                    throw new InvalidOperationException($"Missing elimination reason: {condition.Reason}");
         }
     }
 }

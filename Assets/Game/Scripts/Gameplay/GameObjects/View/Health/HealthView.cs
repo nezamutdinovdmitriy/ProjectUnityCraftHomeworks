@@ -14,7 +14,6 @@ namespace Gameplay
         
         [Space(5), Header("VFXs")]
         [SerializeField] private ParticleSpawner _deathVfx;
-        [SerializeField] private ParticleSpawner _damageVfx;
 
         private void OnEnable() => _health.HealthChanged += OnHealthChanged;
         private void OnDisable() => _health.HealthChanged -= OnHealthChanged;
@@ -33,9 +32,6 @@ namespace Gameplay
                 _visual.SetActive(true);
                 return;
             }
-            
-            if(current < previous)
-                _damageVfx.Play();
         }
     }
 }

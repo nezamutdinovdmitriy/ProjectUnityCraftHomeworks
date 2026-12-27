@@ -8,15 +8,20 @@ namespace Gameplay
 {
     // ReSharper disable once UnassignedGetOnlyAutoProperty
     [DisallowMultipleComponent]
-    public sealed class HitscanWeapon : NetworkBehaviour
+    public sealed class HitscanWeapon : NetworkBehaviour, IBeforeTick
     {
+        private const int BufferSize = 16;
+
+        private static readonly ShotData EmptyShot = default;
+
         public event Action FireStarted;
         public event Action FireCanceled;
-        public event Action<ShotData> Fired;
+        public event Action<int> Fired;
 
         [Header("Settings")]
         [SerializeField]
         private Transform _firePoint;
+
         [SerializeField] private LayerMask _hitMask;
 
         [SerializeField, Min(1)]
@@ -26,19 +31,21 @@ namespace Gameplay
         private float _range;
 
         [SerializeField, Min(0.01f)]
+        private float _impactRadius = 0.05f;
+
+        [SerializeField, Min(0.01f)]
         private float _fireSpeed;
 
-        [Space]
-        [Header("Timers")]
+        [Space(5), Header("Timers")]
         [SerializeField]
         private float _fireDelay;
+
         [SerializeField] private float _fireCooldown;
 
-        private ushort _localFireStartedCount;
-        private ushort _localShotCount;
+        private readonly List<LagCompensatedHit> _impactHits = new();
+        private int _localFireStartedCount;
+        private int _localShotCount;
         private bool _wasPreparing;
-
-        private DelayedDamageScheduler _damageScheduler;
 
         public bool IsPreparingShot => FireDelayTimer.IsRunning;
         public bool IsOnCooldown => !CooldownTimer.ExpiredOrNotRunning(Runner);
@@ -54,20 +61,38 @@ namespace Gameplay
         private TickTimer CooldownTimer { get; set; }
 
         [Networked]
-        private ushort FireStartedCount { get; set; }
+        private int FireStartedCount { get; set; }
 
         [Networked]
-        private ushort ShotCount { get; set; }
+        private int ShotCount { get; set; }
 
         [Networked, Capacity(16)]
         private NetworkArray<ShotData> ShotBuffer { get; }
 
+        private int NextIndex => ShotCount % BufferSize;
+        private int OldestShotId => Mathf.Max(0, ShotCount - BufferSize);
+
+        void IBeforeTick.BeforeTick()
+        {
+            int count = ShotCount;
+
+            for (int shotId = OldestShotId; shotId < count; shotId++)
+            {
+                int index = shotId % BufferSize;
+
+                ref ShotData shot = ref ShotBuffer.GetRef(index);
+
+                if (shot.Result != ImpactResult.Pending ||
+                    Runner.Tick < shot.ImpactTick)
+                    continue;
+                
+                shot.Result = ResolveImpact(in shot);
+            }
+        }
+        
         public override void Spawned()
         {
             base.Spawned();
-
-            if (HasStateAuthority)
-                _damageScheduler = Runner.GetComponent<DelayedDamageScheduler>();
 
             _localFireStartedCount = FireStartedCount;
             _localShotCount = ShotCount;
@@ -78,9 +103,11 @@ namespace Gameplay
         {
             base.Render();
 
+            int count = ShotCount;
+            
             bool preparing = IsPreparingShot;
             bool newStart = FireStartedCount != _localFireStartedCount;
-            bool released = ShotCount > _localShotCount;
+            bool released = count > _localShotCount;
 
             if (preparing && (!_wasPreparing || newStart))
                 FireStarted?.Invoke();
@@ -90,14 +117,32 @@ namespace Gameplay
             _wasPreparing = preparing;
             _localFireStartedCount = FireStartedCount;
 
-            while (_localShotCount < ShotCount)
-            {
-                int index = _localShotCount % ShotBuffer.Length;
-                ShotData data = ShotBuffer[index];
+            _localShotCount = Mathf.Clamp(_localShotCount, OldestShotId, count);
 
-                Fired?.Invoke(data);
+            while (_localShotCount < count)
+            {
+                int shotId = _localShotCount;
                 _localShotCount++;
+                
+                Fired?.Invoke(shotId);
             }
+        }
+
+        public void StartFire()
+        {
+            if (IsPreparingShot || IsOnCooldown)
+                return;
+
+            ref readonly ShotData next = ref ShotBuffer.GetRef(NextIndex);
+
+            if (next.Result != ImpactResult.Empty &&
+                (next.Result == ImpactResult.Pending ||
+                 Runner.Tick <= next.ImpactTick))
+                return;
+
+            FireDelayTimer = TickTimer.CreateFromSeconds(Runner, _fireDelay);
+
+            FireStartedCount++;
         }
 
         public void CancelFire() => FireDelayTimer = default;
@@ -114,21 +159,22 @@ namespace Gameplay
             return true;
         }
 
-        public void StartFire()
+        public ref readonly ShotData GetShotOrEmpty(int shotId)
         {
-            if (IsPreparingShot || IsOnCooldown)
-                return;
+            if (!StateBufferIsValid ||
+                shotId < OldestShotId ||
+                shotId >= ShotCount)
+                return ref EmptyShot;
 
-            FireDelayTimer = TickTimer.CreateFromSeconds(Runner, _fireDelay);
-            FireStartedCount++;
+            return ref ShotBuffer.GetRef(shotId % BufferSize);
         }
-
+        
         private void ExecuteShot(Vector3 aimPoint)
         {
             Vector3 startPosition = FireOrigin;
             Vector3 direction = (aimPoint - startPosition).normalized;
 
-            const HitOptions hitOptions = HitOptions.SubtickAccuracy | HitOptions.IgnoreInputAuthority;
+            const HitOptions options = HitOptions.SubtickAccuracy | HitOptions.IgnoreInputAuthority;
 
             bool wasHit = Runner.LagCompensation.Raycast(
                 startPosition,
@@ -137,44 +183,82 @@ namespace Gameplay
                 Object.InputAuthority,
                 out LagCompensatedHit hit,
                 _hitMask,
-                hitOptions,
+                options,
                 preProcessRoots: FilterHitboxes);
 
             Vector3 endPosition = wasHit ? hit.Point : startPosition + direction * _range;
+
+            NetworkId targetId = wasHit && hit.Hitbox
+                ? hit.Hitbox.Root.Object.Id
+                : default;
 
             float distance = Vector3.Distance(startPosition, endPosition);
 
             int flightTick = Mathf.Max(1, Mathf.CeilToInt(distance * Runner.TickRate / _fireSpeed));
 
-            Tick fireTick = Runner.Tick;
-            Tick impactTick = fireTick.Next(flightTick);
+            ref ShotData slot = ref ShotBuffer.GetRef(NextIndex);
 
-            if (HasStateAuthority && wasHit && hit.Hitbox)
-            {
-                NetworkId targetId = hit.Hitbox.Root.Object.Id;
-                
-                _damageScheduler.Schedule(targetId, impactTick, _damage);
-            }
-
-            ShotBuffer.Set(ShotCount % ShotBuffer.Length, new ShotData
+            slot = new ShotData
             {
                 Start = startPosition,
                 End = endPosition,
-                FireTick = fireTick,
-                ImpactTick = impactTick
-            });
+
+                FireTick = Runner.Tick,
+                ImpactTick = Runner.Tick.Next(flightTick),
+
+                TargetId = targetId,
+
+                Result = targetId.IsValid
+                    ? ImpactResult.Pending
+                    : ImpactResult.Miss
+            };
+
+            ShotCount++;
 
             CooldownTimer = TickTimer.CreateFromSeconds(Runner, _fireCooldown);
-            ShotCount++;
         }
+        
+        private ImpactResult ResolveImpact(in ShotData shot)
+        {
+            if (!Runner.TryFindObject(shot.TargetId, out NetworkObject target) ||
+                !target.TryGetBehaviour(out HealthComponent health) ||
+                !health.IsAlive)
+                return ImpactResult.Miss;
+            
+            const HitOptions options =
+                HitOptions.SubtickAccuracy |
+                HitOptions.IgnoreInputAuthority;
+            
+            Runner.LagCompensation.OverlapSphere(
+                shot.End,
+                _impactRadius,
+                Object.InputAuthority,
+                _impactHits,
+                _hitMask,
+                options,
+                clearHits: true);
+            
+            foreach (LagCompensatedHit hit in _impactHits)
+            {
+                if (!hit.Hitbox || hit.Hitbox.Root.Object != target)
+                    continue;
 
+                if (HasStateAuthority)
+                    health.Reduce(_damage);
+
+                return ImpactResult.Hit;
+            }
+
+            return ImpactResult.Miss;
+        }
+        
         private void FilterHitboxes(
             Query query,
             HashSet<HitboxRoot> rootCandidates,
             HashSet<int> processedColliderIndices)
         {
-            rootCandidates.RemoveWhere(hitboxRoot =>
-                !hitboxRoot.TryGetBehaviour(out HealthComponent health) || !health.IsAlive);
+            rootCandidates.RemoveWhere(root =>
+                !root.TryGetBehaviour(out HealthComponent health) || !health.IsAlive);
         }
     }
 }

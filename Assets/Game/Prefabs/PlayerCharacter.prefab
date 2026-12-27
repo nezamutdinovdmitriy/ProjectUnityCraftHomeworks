@@ -136,7 +136,8 @@ MonoBehaviour:
     m_Bits: 128
   _damage: 1
   _range: 10
-  _fireSpeed: 2
+  _impactRadius: 0.05
+  _fireSpeed: 70
   _fireDelay: 0.33
   _fireCooldown: 0.833
 --- !u!114 &6030675605584882925

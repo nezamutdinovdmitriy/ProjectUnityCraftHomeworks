@@ -31,9 +31,7 @@ namespace Gameplay
                 return;
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - value);
-            
-            Debug.Log($"Reduce | Proxy: {Object.IsProxy} | HP: {CurrentHealth}");
-            
+
             if(!IsAlive)
                 Died?.Invoke(this);
         }
@@ -50,11 +48,6 @@ namespace Gameplay
         private void OnCurrentHealthChanged(NetworkBehaviourBuffer previous)
         {
             float previousHealth = HealthReader.Read(previous);
-
-            Debug.Log(
-                $"Tick: {Runner.Tick} | " +
-                $"Proxy: {Object.IsProxy} | " +
-                $"HP: {previousHealth} -> {CurrentHealth}");
             
             HealthChanged?.Invoke(previousHealth, CurrentHealth);
         }

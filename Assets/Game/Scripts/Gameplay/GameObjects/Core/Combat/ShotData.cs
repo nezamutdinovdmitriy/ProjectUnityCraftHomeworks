@@ -1,5 +1,4 @@
 using Fusion;
-using Fusion.LagCompensation;
 
 namespace Gameplay
 {
@@ -10,5 +9,8 @@ namespace Gameplay
 
         public Tick FireTick;
         public Tick ImpactTick;
+
+        public NetworkId TargetId;
+        public ImpactResult Result;
     }
 }

@@ -1,4 +1,5 @@
 using Fusion;
+using Game;
 using UnityEngine;
 
 namespace Gameplay
@@ -7,79 +8,95 @@ namespace Gameplay
     public sealed class HitscanProjectileView : MonoBehaviour
     {
         [SerializeField] private GameObject _visual;
+        [SerializeField] private ParticleSpawner _impactVfx;
 
+        private HitscanWeapon _weapon;
+        private NetworkBehaviourId _weaponId;
         private NetworkRunner _runner;
-        private RenderTimeframe _timeframe;
 
-        private Vector3 _startPosition;
-        private Vector3 _endPosition;
-
-        private float _fireTime;
-        private float _impactTime;
+        private int _shotId;
 
         private void LateUpdate() => UpdateFlight();
 
-        public void Play(
-            ShotData shot,
-            NetworkRunner runner,
-            RenderTimeframe timeframe)
+        public void Play(HitscanWeapon weapon, int shotId)
         {
-            _runner = runner;
-            _timeframe = timeframe;
+            _weapon = weapon;
+            _weaponId = weapon.Id;
+            _runner = weapon.Runner;
 
-            _startPosition = shot.Start;
-            _endPosition = shot.End;
-
-            float tickDuration = runner.DeltaTime;
-
-            _fireTime = shot.FireTick.Raw * tickDuration;
-            _impactTime = shot.ImpactTick.Raw * tickDuration;
-
-            Vector3 direction = _endPosition - _startPosition;
-
-            if (direction != Vector3.zero)
-                transform.rotation = Quaternion.LookRotation(direction);
+            _shotId = shotId;
 
             UpdateFlight();
         }
 
         private void UpdateFlight()
         {
-            if (!_runner || !_runner.IsRunning)
+            if (!_runner ||
+                !_runner.IsRunning ||
+                !_weapon ||
+                !_weapon.StateBufferIsValid ||
+                _weapon.Id != _weaponId)
             {
-                Destroy(gameObject);
+                Finish();
                 return;
             }
 
-            float renderTime = _timeframe == RenderTimeframe.Local
+            ref readonly ShotData shot = ref _weapon.GetShotOrEmpty(_shotId);
+
+            if (shot.Result == ImpactResult.Empty)
+            {
+                Finish();
+                return;
+            }
+
+            float renderTime = _weapon.Object.RenderTimeframe == RenderTimeframe.Local
                 ? _runner.LocalRenderTime
                 : _runner.RemoteRenderTime;
 
-            if (renderTime < _fireTime)
+            float fireTime = shot.FireTick.Raw * _runner.DeltaTime;
+            float impactTime = shot.ImpactTick.Raw * _runner.DeltaTime;
+
+            if (renderTime < fireTime)
             {
                 _visual.SetActive(false);
                 return;
             }
+
+            Vector3 startPosition = shot.Start;
+            Vector3 endPosition = shot.End;
             
-            if (renderTime >= _impactTime)
+            Vector3 direction = endPosition - startPosition;
+
+            if (direction.sqrMagnitude > 0.000001f)
+                transform.rotation = Quaternion.LookRotation(direction);
+
+            if (renderTime >= impactTime)
             {
-                OnFlightCompleted();
+                transform.position = endPosition;
+
+                _visual.SetActive(false);
+
+                if (shot.Result == ImpactResult.Pending)
+                    return;
+                
+                if(shot.Result == ImpactResult.Hit && _impactVfx)
+                    _impactVfx.Play();
+
+                Finish();
                 return;
             }
 
-            float progress = Mathf.InverseLerp(_fireTime, _impactTime, renderTime);
+            float progress = Mathf.InverseLerp(fireTime, impactTime, renderTime);
 
-            transform.position = Vector3.Lerp(_startPosition, _endPosition, progress);
-            
-            if(!_visual.activeSelf)
+            transform.position = Vector3.Lerp(startPosition, endPosition, progress);
+
+            if (!_visual.activeSelf)
                 _visual.SetActive(true);
         }
 
-        private void OnFlightCompleted()
+        private void Finish()
         {
             enabled = false;
-            transform.position = _endPosition;
-            
             Destroy(gameObject);
         }
     }

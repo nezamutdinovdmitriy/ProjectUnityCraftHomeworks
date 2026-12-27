@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f0221c516a14b048356c907916b21aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game::Gameplay.MovementComponent
-  _movementSpeed: 0.03
+  _movementSpeed: 2
   _rotationSpeed: 360
   _rotationDeadZone: 0.001
   _MoveDirection: {x: 0, y: 0, z: 0}
@@ -226,7 +226,7 @@ Transform:
   m_GameObject: {fileID: 6213241082055953770}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -249,7 +249,7 @@ MonoBehaviour:
   CapsuleRadius: 0.5
   BoxExtents: {x: 0, y: 0, z: 0}
   CapsuleExtents: 2
-  Offset: {x: 0, y: 1, z: 0}
+  Offset: {x: 0, y: 0, z: 0}
   Root: {fileID: 0}
   GizmosColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
 --- !u!1 &6681128362121645732
@@ -301,7 +301,6 @@ MonoBehaviour:
   _animator: {fileID: 4406589717366456297}
   _health: {fileID: 1902957722581306382}
   _deathVfx: {fileID: 5511031309674076297}
-  _damageVfx: {fileID: 0}
 --- !u!1 &7136196916883076713
 GameObject:
   m_ObjectHideFlags: 0

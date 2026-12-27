@@ -17,3 +17,4 @@ MonoBehaviour:
   _damage: 1
   _playerDamageCooldown: 1
   _reward: {x: 1, y: 5}
+  _deathDespawnDelay: 0.5

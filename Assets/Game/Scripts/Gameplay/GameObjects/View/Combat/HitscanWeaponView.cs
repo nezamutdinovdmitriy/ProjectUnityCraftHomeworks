@@ -38,14 +38,10 @@ namespace Gameplay
             _animator.SetTrigger(Fire);
         }
 
-        private void OnFired(ShotData data)
+        private void OnFired(int shotId)
         {
-            HitscanProjectileView hitscanProjectile = Instantiate(
-                _hitscanProjectilePrefab,
-                data.Start,
-                Quaternion.identity);
-
-            hitscanProjectile.Play(data, _hitscanWeapon.Runner, _hitscanWeapon.Object.RenderTimeframe);
+            HitscanProjectileView projectile = Instantiate(_hitscanProjectilePrefab);
+            projectile.Play(_hitscanWeapon, shotId);
         }
     }
 }

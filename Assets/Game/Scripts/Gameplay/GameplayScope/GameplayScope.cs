@@ -70,8 +70,9 @@ namespace Gameplay
         
         private void ConfigureEnemies(IContainerBuilder builder, NetworkRunner runner)
         {
+            builder.RegisterInstance(_enemyConfig);
+            
             builder.Register<EnemySpawner>(Lifetime.Singleton)
-                .WithParameter(_enemyConfig)
                 .WithParameter(_enemySpawnPoints);
 
             builder.Register<EnemyDeathCondition>(Lifetime.Singleton)

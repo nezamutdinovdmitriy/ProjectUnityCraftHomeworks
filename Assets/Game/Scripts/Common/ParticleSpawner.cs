@@ -9,7 +9,8 @@ namespace Game
 
         public void Play()
         {
-            Instantiate(_effectPrefab, _playPoint.position, _playPoint.rotation, null);
+            ParticleSystem effect = Instantiate(_effectPrefab, _playPoint.position, _playPoint.rotation, null);
+            effect.Play(withChildren: true);
         }
     }
 }
