@@ -180,6 +180,72 @@ MonoBehaviour:
     DespawnDelayTicks: 0
   - Reason: 1
     DespawnDelayTicks: 0
+--- !u!1 &4170470021277997449
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3593044306316950849}
+  - component: {fileID: 5249624593505460993}
+  - component: {fileID: 504984729209251653}
+  m_Layer: 0
+  m_Name: '[MatchController]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3593044306316950849
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170470021277997449}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6876977920595049079}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5249624593505460993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170470021277997449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5b062c41384eb3beb6de81e1ce7299, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.MatchController
+  _requiredPlayers: 2
+  _State: 0
+--- !u!114 &504984729209251653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4170470021277997449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 0
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262144
+  NestedObjects: []
+  NetworkedBehaviours: []
+  ForceRemoteRenderTimeframe: 0
 --- !u!1 &5583616378975857116
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,6 +346,7 @@ Transform:
   - {fileID: 7724144936587141845}
   - {fileID: 7481709937728470501}
   - {fileID: 7218787552114371519}
+  - {fileID: 3593044306316950849}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8221289369777430747
@@ -311,3 +378,4 @@ MonoBehaviour:
   _enemyLifecycle: {fileID: 7225657400352327548}
   _sharedWallet: {fileID: 8654682632319781685}
   _textView: {fileID: 0}
+  _matchController: {fileID: 5249624593505460993}

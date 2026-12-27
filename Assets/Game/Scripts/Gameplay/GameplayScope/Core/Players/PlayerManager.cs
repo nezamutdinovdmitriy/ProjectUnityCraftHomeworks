@@ -14,6 +14,8 @@ namespace Gameplay
         private NetworkPrefabRef _playerPrefab;
         private PlayerCharacterSpawner _characterSpawner;
 
+        public int PlayerCount => _players.Count;
+
         [Inject]
         public void Construct(PlayerCharacterSpawner spawner, NetworkPrefabRef playerPrefab)
         {

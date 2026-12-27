@@ -22,6 +22,17 @@ namespace Gameplay
             _spawner = spawner;
         }
 
+        public void StartWave()
+        {
+            if (!HasStateAuthority)
+                return;
+
+            NetworkObject instance = _spawner.Spawn(_target);
+            _lifecycle.Register(instance);
+            
+            Debug.Log("Wave started!");
+        }
+        
         [Button]
         public void Spawn()
         {

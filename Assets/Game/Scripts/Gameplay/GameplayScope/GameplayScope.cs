@@ -31,6 +31,11 @@ namespace Gameplay
         private SharedWallet _sharedWallet;
         [SerializeField] private TextView _textView;
 
+        [Space(5)]
+        [Header("Match")]
+        [SerializeField]
+        private MatchController _matchController;
+        
         protected override void Configure(IContainerBuilder builder)
         {
             base.Configure(builder);
@@ -42,6 +47,8 @@ namespace Gameplay
             ConfigureEnemies(builder, runner);
 
             ConfigureSharedWallet(builder);
+
+            ConfigureMatch(builder);
         }
 
         private NetworkRunner ConfigureNetwork(IContainerBuilder builder)
@@ -56,6 +63,11 @@ namespace Gameplay
             return runner;
         }
 
+        private void ConfigureMatch(IContainerBuilder builder)
+        {
+            builder.RegisterComponent(_matchController);
+        }
+        
         private void ConfigureEnemies(IContainerBuilder builder, NetworkRunner runner)
         {
             builder.Register<EnemySpawner>(Lifetime.Singleton)
@@ -80,9 +92,11 @@ namespace Gameplay
             if (!runner.IsServer)
                 return;
 
-            builder.RegisterBuildCallback(_ =>
+            builder.RegisterBuildCallback(resolver =>
             {
-                runner.AddGlobal(_enemyLifecycle);
+                EnemyLifecycle lifecycle = resolver.Resolve<EnemyLifecycle>();
+
+                runner.AddGlobal(lifecycle);
             });
 
             builder.RegisterDisposeCallback(_ =>
