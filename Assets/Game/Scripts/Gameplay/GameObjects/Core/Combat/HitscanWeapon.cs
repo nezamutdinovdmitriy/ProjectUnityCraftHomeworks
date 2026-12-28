@@ -66,7 +66,7 @@ namespace Gameplay
         [Networked]
         private int ShotCount { get; set; }
 
-        [Networked, Capacity(16)]
+        [Networked, Capacity(BufferSize)]
         private NetworkArray<ShotData> ShotBuffer { get; }
 
         private int NextIndex => ShotCount % BufferSize;
