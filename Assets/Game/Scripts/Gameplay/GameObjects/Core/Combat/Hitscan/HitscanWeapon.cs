@@ -8,7 +8,7 @@ namespace Gameplay
 {
     // ReSharper disable once UnassignedGetOnlyAutoProperty
     [DisallowMultipleComponent]
-    public sealed class HitscanWeapon : NetworkBehaviour, IBeforeTick
+    public sealed class HitscanWeapon : NetworkBehaviour, IBeforeTick, IAutoFireWeapon
     {
         private const int BufferSize = 16;
 
@@ -47,6 +47,7 @@ namespace Gameplay
         private int _localShotCount;
         private bool _wasPreparing;
 
+        public bool IsInitialized => true;
         public bool IsPreparingShot => FireDelayTimer.IsRunning;
         public bool IsOnCooldown => !CooldownTimer.ExpiredOrNotRunning(Runner);
         public Vector3 FireOrigin => _firePoint.position;

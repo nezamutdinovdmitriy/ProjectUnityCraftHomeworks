@@ -50,6 +50,20 @@ namespace Gameplay
         private static void InitializeCharacter(NetworkRunner runner, NetworkObject character)
         {
             character.GetComponent<HealthComponent>().Initialize();
+
+            if (!character.TryGetComponent(out ProjectileWeapon weapon))
+                return;
+
+            if (!runner.TryGetPlayerObject(character.InputAuthority, out NetworkObject player) ||
+                !player.TryGetComponent(out ProjectileWorld projectileWorld))
+            {
+                Debug.LogError($"Missing ProjectileWorld for player {character.InputAuthority}.",
+                    character);
+                
+                return;
+            }
+            
+            weapon.Initialize(projectileWorld);
         }
     }
 }

@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 42738313144797694}
   - component: {fileID: 5982370324575046681}
   - component: {fileID: 7126868301793713926}
+  - component: {fileID: 2125087296350348644}
+  - component: {fileID: 6735337183704365902}
   m_Layer: 0
   m_Name: '[PlayerScope]'
   m_TagString: Untagged
@@ -71,6 +73,8 @@ MonoBehaviour:
   NetworkedBehaviours:
   - {fileID: 5982370324575046681}
   - {fileID: 7126868301793713926}
+  - {fileID: 2125087296350348644}
+  - {fileID: 6735337183704365902}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &5982370324575046681
 MonoBehaviour:
@@ -97,3 +101,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game::Game.Player.PlayerCharacterProvider
   _Character: {fileID: 0}
+--- !u!114 &2125087296350348644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7069242060268647801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 527f8125f1ba4e8d849b3b55e3c85ca1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.ProjectileWorld
+  _config: {fileID: 11400000, guid: 44e26b7d5591b874690e4f4cba75d925, type: 2}
+--- !u!114 &6735337183704365902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7069242060268647801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2a360225ef7426fb38bc257e7932942, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.ProjectileWorldView
+  _prefab: {fileID: 5012840478650142760, guid: b704193165b0516438b6d97c6608496f, type: 3}

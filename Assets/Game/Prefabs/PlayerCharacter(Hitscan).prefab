@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 6030675605584882925}
   - component: {fileID: 5412355639268373221}
   m_Layer: 0
-  m_Name: PlayerCharacter
+  m_Name: PlayerCharacter(Hitscan)
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

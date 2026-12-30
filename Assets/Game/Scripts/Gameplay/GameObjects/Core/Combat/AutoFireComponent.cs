@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Fusion;
 using UnityEngine;
@@ -5,7 +6,6 @@ using UnityEngine;
 namespace Gameplay
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(HitscanWeapon))]
     public sealed class AutoFireComponent : NetworkBehaviour
     {
         private const float AimTolerance = 2f;
@@ -15,7 +15,7 @@ namespace Gameplay
 
         private readonly List<LagCompensatedHit> _hits = new(16);
 
-        private HitscanWeapon _weapon;
+        private IAutoFireWeapon _weapon;
         
         [Networked]
         private HitboxRoot Target { get; set; }
@@ -23,11 +23,9 @@ namespace Gameplay
         [Networked]
         private TickTimer StationaryDelayTimer { get; set; }
 
-        public override void Spawned()
+        private void Awake()
         {
-            base.Spawned();
-
-            _weapon = GetComponent<HitscanWeapon>();
+            _weapon = GetComponent<IAutoFireWeapon>();
         }
 
         public void ProcessTick(MovementComponent movement)
@@ -42,7 +40,9 @@ namespace Gameplay
             if (!StationaryDelayTimer.IsRunning)
                 StationaryDelayTimer = TickTimer.CreateFromSeconds(Runner, _stationaryDelay);
 
-            if (!StationaryDelayTimer.Expired(Runner) || _weapon.IsOnCooldown)
+            if (!StationaryDelayTimer.Expired(Runner) ||
+                !_weapon.IsInitialized ||
+                _weapon.IsOnCooldown)
                 return;
 
             if (!_weapon.IsPreparingShot && !TryAcquireTarget())

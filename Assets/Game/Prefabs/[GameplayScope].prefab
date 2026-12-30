@@ -364,7 +364,7 @@ MonoBehaviour:
   _playerPrefab:
     RawGuidValue: 0b0f3cd8b3b3f5d468cae1e22a44382d
   _characterPrefab:
-    RawGuidValue: 343607b7b8f81424d97be5e61fc664d6
+    RawGuidValue: 4436890ab47126f42bb337bc45dfd116
   _playerSpawnPoints: {fileID: 0}
   _playerManager: {fileID: 6307573637074448099}
   _playerCamera: {fileID: 0}

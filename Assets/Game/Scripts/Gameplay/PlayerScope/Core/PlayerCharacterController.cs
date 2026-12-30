@@ -1,6 +1,4 @@
 using Fusion;
-using Game;
-using Gameplay;
 using UnityEngine;
 using VContainer;
 
@@ -11,6 +9,11 @@ namespace Gameplay
     {
         private PlayerCharacterProvider _characterProvider;
 
+        private NetworkObject _boundCharacter;
+
+        private MovementComponent _movement;
+        private AutoFireComponent _autoFire;
+        
         [Inject]
         public void Construct(PlayerCharacterProvider characterProvider)
         {
@@ -26,11 +29,19 @@ namespace Gameplay
             if (!character || !GetInput(out PlayerInputData input))
                 return;
 
-            MovementComponent movement = character.GetBehaviour<MovementComponent>();
-            AutoFireComponent autoFire = character.GetBehaviour<AutoFireComponent>();
+            if (_boundCharacter != character)
+                BindCharacter(character);
+            
+            _movement.MoveStep(input.MoveDirection, Runner.DeltaTime);
+            _autoFire.ProcessTick(_movement);
+        }
 
-            movement.MoveStep(input.MoveDirection, Runner.DeltaTime);
-            autoFire.ProcessTick(movement);
+        private void BindCharacter(NetworkObject character)
+        {
+            _movement = character.GetBehaviour<MovementComponent>();
+            _autoFire = character.GetBehaviour<AutoFireComponent>();
+
+            _boundCharacter = character;
         }
     }
 }
