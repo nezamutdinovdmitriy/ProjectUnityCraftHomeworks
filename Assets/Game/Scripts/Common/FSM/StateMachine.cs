@@ -29,8 +29,11 @@ namespace Game.Fsm
 
         public TKey Current => IsRunning ? _current.Id : throw new InvalidOperationException("FSM is not running.");
 
-        protected void AddState(TKey id, IState behaviour = null) => 
+        protected void AddState(TKey id, IState behaviour = null)
+        {
             _nodes.Add(id, new Node(id, behaviour));
+        }
+
 
         protected void AddTransition(TKey from, TKey to, ICondition condition)
         {

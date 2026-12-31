@@ -11,7 +11,7 @@ namespace Gameplay
             AddState(MatchState.Running, running);
             AddState(MatchState.Lost);
             AddState(MatchState.Won);
-            
+
             AddTransition(MatchState.WaitingForPlayers, MatchState.Running, canStart);
         }
     }
