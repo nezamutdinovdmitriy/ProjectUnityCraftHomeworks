@@ -1,45 +1,52 @@
 using Fusion;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using VContainer;
 
 namespace Gameplay
 {
     [DisallowMultipleComponent]
-    public sealed class MatchController : NetworkBehaviour
+    public sealed class MatchController : SimulationBehaviour, IDespawned
     {
-        [SerializeField, Min(1)]
-        private int _requiredPlayers = 2;
+        private MatchCycle _cycle;
+        private MatchStateMachine _machine;
 
-        private PlayerManager _playerManager;
-        private EnemyWaveController _wave;
-
-        [Networked, HideInEditorMode]
-        public MatchState State { get; private set; }
+        private bool _started;
 
         [Inject]
-        public void Construct(PlayerManager playerManager, EnemyWaveController wave)
+        public void Construct(MatchCycle cycle, MatchStateMachine machine)
         {
-            _playerManager = playerManager;
-            _wave = wave;
+            _cycle = cycle;
+            _machine = machine;
+        }
+
+        void IDespawned.Despawned(NetworkRunner runner, bool hasState)
+        {
+            _machine.StateChanged -= OnStateChange;
+            
+            _started = false;
+            
+            _machine.Stop();
         }
 
         public override void FixedUpdateNetwork()
         {
             base.FixedUpdateNetwork();
-            
-            if(!HasStateAuthority)
+
+            if (!_cycle.StateBufferIsValid || !_cycle.HasStateAuthority)
                 return;
 
-            if (State != MatchState.WaitingForPlayers)
-                return;
+            if (!_started)
+            {
+                _started = true;
+                
+                _machine.Start(_cycle.State);
+                _machine.StateChanged += OnStateChange;
+            }
 
-            if (_playerManager.PlayerCount < _requiredPlayers)
-                return;
-
-            State = MatchState.Running;
-            
-            _wave.StartWave();
+            _machine.Tick();
         }
+
+        private void OnStateChange(MatchState previous, MatchState current) => 
+            _cycle.SetState(current);
     }
 }

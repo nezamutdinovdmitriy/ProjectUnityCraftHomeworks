@@ -53498,26 +53498,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 504984729209251653, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: Flags
-      value: 262146
-      objectReference: {fileID: 0}
-    - target: {fileID: 504984729209251653, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: SortKey
-      value: 2032061960
-      objectReference: {fileID: 0}
-    - target: {fileID: 504984729209251653, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: NetworkedBehaviours.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 504984729209251653, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: 'NetworkedBehaviours.Array.data[0]'
-      value: 
-      objectReference: {fileID: 3580629770471993215}
-    - target: {fileID: 3783391286063509264, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-      propertyPath: _target
-      value: 
-      objectReference: {fileID: 1317087209}
     - target: {fileID: 6876977920595049079, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.41302
@@ -53583,17 +53563,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
---- !u!114 &3580629770471993215 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5249624593505460993, guid: ba73ec6ecceeba3408ac1d94cd935945, type: 3}
-  m_PrefabInstance: {fileID: 3580629770471993214}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f5b062c41384eb3beb6de81e1ce7299, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game::Gameplay.MatchController
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

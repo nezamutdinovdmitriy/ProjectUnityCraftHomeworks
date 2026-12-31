@@ -61,10 +61,11 @@ namespace Gameplay
                 Quaternion.identity,
                 player);
 
-            _players.Add(player, playerObject);
             Runner.SetPlayerObject(player, playerObject);
-
+            
             _characterSpawner.Spawn(playerObject);
+            
+            _players.Add(player, playerObject);
         }
 
         private void Despawn(PlayerRef player)

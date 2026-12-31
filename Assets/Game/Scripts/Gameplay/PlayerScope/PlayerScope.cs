@@ -11,7 +11,7 @@ namespace Gameplay
         {
             base.Configure(builder);
             
-            builder.RegisterComponent(GetComponent<PlayerCharacterProvider>());
+            builder.RegisterInstance(GetComponent<PlayerCharacterProvider>());
             builder.RegisterComponent(GetComponent<PlayerCharacterController>());
             builder.RegisterEntryPoint<PlayerCameraPresenter>();
         }
