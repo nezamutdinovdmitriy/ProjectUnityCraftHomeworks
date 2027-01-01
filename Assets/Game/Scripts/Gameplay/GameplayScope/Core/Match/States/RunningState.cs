@@ -1,5 +1,4 @@
 using Game.Fsm;
-using UnityEngine;
 
 namespace Gameplay.States
 {
@@ -9,11 +8,8 @@ namespace Gameplay.States
 
         public RunningState(EnemyWaveController wave) => _wave = wave;
 
-        public void Enter()
-        {
-            _wave.StartWave();
-        }
+        public void Enter() => _wave.StartWave();
 
-        public void Exit() { }
+        public void Exit() => _wave.CancelWave();
     }
 }

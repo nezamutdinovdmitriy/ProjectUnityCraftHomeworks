@@ -2,7 +2,13 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="499f8f93-1064-472d-aac7-2329001677a7" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/WaveStatus.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/WaveStatus.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Project/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Project/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/EnemyWaveController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/EnemyWaveController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/Lifecycle/EnemyLifecycle.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/Lifecycle/EnemyLifecycle.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/MatchConfig.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/MatchConfig.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/States/RunningState.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/States/RunningState.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,6 +52,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/Lifecycle/EnemyLifecycle.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/Lifecycle/EnemyReachedPortalCondition.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/Lifecycle/IEnemyEliminationCondition.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Enemy/WaveStatus.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/Conditions/CanStartMatchCondition.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/MatchConfig.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Game/Scripts/Gameplay/GameplayScope/Core/Match/MatchController.cs" root0="FORCE_HIGHLIGHTING" />
@@ -192,6 +199,7 @@
       <workItem from="1798546215727" duration="7417000" />
       <workItem from="1798574376805" duration="944000" />
       <workItem from="1798627551442" duration="21976000" />
+      <workItem from="1798812176116" duration="6667000" />
     </task>
     <servers />
   </component>

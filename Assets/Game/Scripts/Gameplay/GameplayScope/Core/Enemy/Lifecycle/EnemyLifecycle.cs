@@ -150,9 +150,9 @@ namespace Gameplay
                 return;
 
             Unsubscribe(enemy);
-
-            int delayTicks = reason == EnemyEliminationReason.Killed
-                ? Mathf.CeilToInt(_config.DeathDespawnDelay * Runner.TickRate)
+            
+            float delay = reason == EnemyEliminationReason.Killed
+                ? _config.DeathDespawnDelay
                 : 0;
 
             NetworkId id = enemy.Id;
@@ -163,8 +163,8 @@ namespace Gameplay
             }
             finally
             {
-                if (delayTicks > 0)
-                    _pendingDespawns.Add((id, TickTimer.CreateFromTicks(Runner, delayTicks)));
+                if (delay > 0f)
+                    _pendingDespawns.Add((id, TickTimer.CreateFromSeconds(Runner, delay)));
                 else
                     _spawner.Despawn(enemy);
             }
