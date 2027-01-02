@@ -56,6 +56,8 @@ namespace Gameplay
 
         public override void Spawned()
         {
+            base.Spawned();
+            
             _fireDelayTicks = Mathf.CeilToInt(_fireDelay / Runner.DeltaTime);
             _fireCooldownTicks = Mathf.CeilToInt(_fireCooldown / Runner.DeltaTime);
         }

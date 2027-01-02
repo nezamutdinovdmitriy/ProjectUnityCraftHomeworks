@@ -45,6 +45,8 @@ namespace Gameplay
         
         public override void Despawned(NetworkRunner runner, bool hasState)
         {
+            base.Despawned(runner, hasState);
+            
             if (_views == null)
                 return;
 

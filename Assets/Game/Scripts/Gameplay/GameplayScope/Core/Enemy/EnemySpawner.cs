@@ -1,3 +1,4 @@
+using System;
 using Fusion;
 using UnityEngine;
 
@@ -21,6 +22,9 @@ namespace Gameplay
 
         public NetworkObject Spawn(Transform target)
         {
+            if (!target)
+                throw new ArgumentNullException(nameof(target), "Enemy spawn requires a valid movement target.");
+            
             Transform point = _spawnPointProvider.GetRandomSpawnPoint();
 
             NetworkObject enemy = _runner.Spawn(
