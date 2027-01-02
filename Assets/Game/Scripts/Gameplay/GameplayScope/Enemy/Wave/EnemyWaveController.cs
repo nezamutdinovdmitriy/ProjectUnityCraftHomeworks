@@ -7,7 +7,7 @@ namespace Gameplay
     [DisallowMultipleComponent]
     public class EnemyWaveController : NetworkBehaviour
     {
-        [SerializeField] private Transform _target;
+        private Transform _target;
 
         private MatchConfig _config;
         private EnemySpawner _spawner;
@@ -26,10 +26,12 @@ namespace Gameplay
         
         [Inject]
         public void Construct(
+            Transform target,
             MatchConfig config,
             EnemySpawner spawner,
             EnemyLifecycle lifecycle)
         {
+            _target = target;
             _config = config;
             _lifecycle = lifecycle;
             _spawner = spawner;

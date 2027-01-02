@@ -43,6 +43,11 @@ namespace Gameplay
         [SerializeField] private MatchCycle _matchCycle;
         [SerializeField] private MatchController _matchController;
 
+        [Space(5)]
+        [Header("Portal")]
+        [SerializeField]
+        private HealthComponent _portalHealth;
+
         protected override void Configure(IContainerBuilder builder)
         {
             base.Configure(builder);
@@ -60,6 +65,7 @@ namespace Gameplay
                 return;
 
             ConfigureEnemies(builder, runner);
+            ConfigurePortal(builder);
             ConfigureMatch(builder, runner);
         }
 
@@ -83,6 +89,15 @@ namespace Gameplay
                     component.Runner == runner)
                     runner.RemoveGlobal(component);
             });
+        }
+
+        private void ConfigurePortal(IContainerBuilder builder)
+        {
+            if(!_portalHealth)
+                throw new InvalidOperationException("Portal health is not assigned.");
+            
+            builder.RegisterEntryPoint<PortalDamageController>()
+                .WithParameter(_portalHealth);
         }
         
         private void ConfigureNetwork(IContainerBuilder builder, NetworkRunner runner)
@@ -128,7 +143,8 @@ namespace Gameplay
 
             RegisterGlobal(builder, runner, _enemyLifecycle);
 
-            builder.RegisterComponent(_enemyWaveController);
+            builder.RegisterComponent(_enemyWaveController)
+                .WithParameter(_portalHealth.transform);
         }
 
         private void ConfigureMatch(IContainerBuilder builder, NetworkRunner runner)

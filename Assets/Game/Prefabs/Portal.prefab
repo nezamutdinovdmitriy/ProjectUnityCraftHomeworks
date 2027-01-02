@@ -222,7 +222,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7687135409742009684}
+  - component: {fileID: 6715526032684649660}
   - component: {fileID: 1883574040571837546}
+  - component: {fileID: 5526293720596704849}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Portal
@@ -246,6 +248,26 @@ Transform:
   - {fileID: 1442122064758237538}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6715526032684649660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2755872164277444644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Fusion.Runtime.dll::Fusion.NetworkObject
+  SortKey: 2247755726
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 5526293720596704849}
+  ForceRemoteRenderTimeframe: 0
 --- !u!136 &1883574040571837546
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -269,3 +291,17 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &5526293720596704849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2755872164277444644}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19e7c2667425486c9e73aec87e133803, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game::Gameplay.HealthComponent
+  _maxHealth: 10
+  _CurrentHealth: 0
